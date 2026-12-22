@@ -112,7 +112,7 @@ export const jejakActions = {
       if (bCount <= 1 && pCount <= 1) return prev;
 
       let nextB = Math.floor(Math.random() * bCount);
-      let nextP = Math.floor(Math.random() * pCount);
+      const nextP = Math.floor(Math.random() * pCount);
       if (nextB === prev.briefIndex.business && nextP === prev.briefIndex.problem) {
         nextB = (nextB + 1) % bCount;
       }

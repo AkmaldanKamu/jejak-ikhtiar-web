@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 let currentNowMs = 0;
-let intervalId: ReturnType<typeof setInterval> | null = null;
+let intervalId: number | null = null;
 const tickListeners = new Set<() => void>();
 
 function notifyTick(): void {
@@ -20,7 +20,7 @@ function subscribeTick(listener: () => void): () => void {
   return () => {
     tickListeners.delete(listener);
     if (tickListeners.size === 0 && intervalId !== null) {
-      clearInterval(intervalId);
+      window.clearInterval(intervalId);
       intervalId = null;
     }
   };
