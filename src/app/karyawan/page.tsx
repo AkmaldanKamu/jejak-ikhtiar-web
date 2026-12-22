@@ -28,7 +28,7 @@ export default function KaryawanPage() {
           </p>
         </div>
         <Link
-          href="/#studio"
+          href="/studio"
           className="text-sm font-semibold text-primary underline underline-offset-4 hover:text-primary-hover"
         >
           Lihat Studio 7 hari

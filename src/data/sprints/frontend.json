@@ -1,0 +1,156 @@
+[
+  {
+    "fieldId": "frontend",
+    "day": 1,
+    "short": "Hari 1",
+    "title": "Rangka HTML & Satu Masalah Utama",
+    "durationMin": 15,
+    "goal": "Punya struktur dasar halaman dalam teks polos sebelum memikirkan warna, font, atau animasi.",
+    "steps": [
+      "Pilih satu paket brief UMKM dari panel brief agar tidak bingung menentukan isi.",
+      "Gambar 3 kotak vertikal di kertas atau tulis 3 tag <section> di file HTML kosong: Hero singkat, Daftar layanan/produk, dan Kontak.",
+      "Isi langsung dengan teks contoh bahasa Indonesia dari brief—hindari lorem ipsum.",
+      "Tulis satu baris catatan di atas file atau kertas: siapa target pembacanya dan aksi apa yang diharapkan."
+    ],
+    "output": "Foto sketsa kertas atau satu file index.html berisi tag semantik dasar (header, main, section, footer).",
+    "commonMistake": "Langsung sibuk memilih library UI, warna gradien, atau tutorial CSS panjang sebelum isi halamannya jelas.",
+    "hint": "Cukup pakai tag h1, p, ul, li, dan a. Satu halaman sederhana yang rapi jauh lebih meyakinkan daripada proyek setengah jadi yang rumit.",
+    "tenMin": "Tulis 1 judul h1, 1 kalimat penjelas, dan 3 poin layanan di aplikasi catatan HP atau file index.html.",
+    "doneCriteria": [
+      "Orang awam bisa paham dalam 5 detik usaha apa yang ditampilkan.",
+      "Hanya ada maksimal 3 bagian utama agar lingkup kerja tidak melebar."
+    ]
+  },
+  {
+    "fieldId": "frontend",
+    "day": 2,
+    "short": "Hari 2",
+    "title": "Versi Layar HP Terlebih Dahulu",
+    "durationMin": 25,
+    "goal": "Membuat seluruh bagian halaman terbaca nyaman di lebar layar 360px tanpa geser ke samping.",
+    "steps": [
+      "Atur padding luar minimal 16px kiri dan kanan supaya teks tidak menempel tepi layar.",
+      "Susun elemen secara vertikal (satu kolom) dari judul sampai tombol kontak.",
+      "Buat ukuran tombol utama mudah diketuk jempol (tinggi minimal sekitar 44px).",
+      "Cek di DevTools browser mode perangkat seluler lebar 360px dan 390px."
+    ],
+    "output": "Halaman satu kolom yang utuh di layar HP tanpa horizontal scroll.",
+    "commonMistake": "Mendesain dari layar laptop lebar dulu lalu kesulitan merapikan bagian yang terpotong di HP.",
+    "hint": "Jika ada bagian yang melebar keluar layar, cek elemen gambar atau teks panjang tanpa max-width: 100%.",
+    "tenMin": "Rapikan bagian Hero dan 1 tombol kontak agar pas dan lega di layar lebar 360px.",
+    "doneCriteria": [
+      "Tidak ada scrollbar horizontal pada lebar 360px.",
+      "Jarak antar bagian terasa cukup lega dan teks tidak bertumpuk."
+    ]
+  },
+  {
+    "fieldId": "frontend",
+    "day": 3,
+    "short": "Hari 3",
+    "title": "Tipografi, Kontras, & Arah Visual Tenang",
+    "durationMin": 30,
+    "goal": "Memberi karakter visual yang konsisten hanya dengan 1 warna utama, 2 warna netral, dan hierarki teks yang jelas.",
+    "steps": [
+      "Tentukan 1 warna latar hangat atau bersih, 1 warna teks gelap, dan 1 warna aksen khusus tombol utama.",
+      "Pasang ukuran judul h1 sekitar 2 kali lipat ukuran teks isi, lalu jaga line-height paragraf di kisaran 1.5 hingga 1.7.",
+      "Beri batas panjang baris paragraf maksimal sekitar 60–65 karakter agar mata tidak cepat lelah.",
+      "Hilangkan bayangan tebal atau border berlapis yang tidak punya fungsi."
+    ],
+    "output": "Tampilan halaman yang kontrasnya jelas dan terlihat rapi walau tanpa banyak ornamen.",
+    "commonMistake": "Memakai terlalu banyak warna aksen atau abu-abu terlalu muda sehingga teks susah dibaca di layar HP di luar ruangan.",
+    "hint": "Jika bingung memilih palet, pakai latar krem lembut atau putih bersih, teks gelap kehijauan/hitam lembut, dan satu tombol warna solid gelap.",
+    "tenMin": "Atur ukuran h1, teks isi, dan warna satu tombol utama saja sampai terlihat menonjol.",
+    "doneCriteria": [
+      "Tombol utama langsung terlihat dalam sekali pandang.",
+      "Teks keterangan kecil tetap terbaca jelas, tidak terlalu pudar."
+    ]
+  },
+  {
+    "fieldId": "frontend",
+    "day": 4,
+    "short": "Hari 4",
+    "title": "Satu Interaksi Nyata yang Bermanfaat",
+    "durationMin": 35,
+    "goal": "Menambahkan tepat satu fitur interaktif sederhana yang langsung menyelesaikan masalah pengguna di brief.",
+    "steps": [
+      "Pilih satu interaksi kecil saja: filter kategori layanan, kalkulator estimasi harga, atau penyusun pesan WhatsApp otomatis.",
+      "Simpan data item (menu/layanan/paket) dalam array objek JavaScript/TypeScript, bukan ditulis berulang manual di HTML.",
+      "Pastikan ada pesan umpan balik jelas saat tombol diklik atau filter menghasilkan daftar kosong.",
+      "Jangan tambahkan login, database, atau backend dulu."
+    ],
+    "output": "Satu interaksi JavaScript/React yang jalan mulus tanpa error di Console browser.",
+    "commonMistake": "Memasukkan terlalu banyak fitur sekaligus (keranjang belanja, autentikasi, animasi kompleks) hingga proyek mangkrak.",
+    "hint": "Mulai dari tombol filter sederhana pakai state string kategori, atau tombol salin pesan pesanan yang langsung menampilkan status Tersalin.",
+    "tenMin": "Pindahkan minimal 3 item layanan ke satu array data lalu render ulang dari array tersebut.",
+    "doneCriteria": [
+      "Fitur interaktif bekerja sesuai harapan baik di HP maupun laptop.",
+      "Tab Console di DevTools bersih dari error merah."
+    ]
+  },
+  {
+    "fieldId": "frontend",
+    "day": 5,
+    "short": "Hari 5",
+    "title": "Responsif Desktop & Uji Aksesibilitas Dasar",
+    "durationMin": 30,
+    "goal": "Membuat tata letak tetap proporsional di layar lebar dan nyaman dipakai lewat keyboard.",
+    "steps": [
+      "Ubah daftar item menjadi grid 2 atau 3 kolom pada layar lebar (>= 768px) dengan max-width container sekitar 1080px.",
+      "Navigasi seluruh halaman memakai tombol Tab di keyboard dan pastikan urutan fokus masuk akal serta terlihat jelas.",
+      "Tambahkan atribut alt deskriptif pada gambar dan label eksplisit pada setiap input form.",
+      "Periksa apakah seluruh tautan dan tombol punya nama yang jelas (hindari tombol kosong atau ikon tanpa aria-label)."
+    ],
+    "output": "Tampilan desktop proporsional dan fokus keyboard berfungsi dari atas sampai footer.",
+    "commonMistake": "Menghapus outline fokus bawaan browser tanpa menggantinya dengan indikator fokus lain.",
+    "hint": "Gunakan kelas focus-visible agar garis fokus rapi hanya muncul saat pengguna menekan keyboard.",
+    "tenMin": "Tekan Tab dari atas ke bawah halaman dan perbaiki 2 elemen yang fokusnya hilang atau loncat.",
+    "doneCriteria": [
+      "Halaman enak dilihat pada lebar 360px, 768px, dan 1280px.",
+      "Semua tombol penting bisa diaktifkan memakai tombol Enter atau Space."
+    ]
+  },
+  {
+    "fieldId": "frontend",
+    "day": 6,
+    "short": "Hari 6",
+    "title": "Cek Privasi, Rapikan Kode, & Terbitkan",
+    "durationMin": 30,
+    "goal": "Mempublikasikan proyek simulasi agar punya tautan langsung yang bisa dibuka siapa saja.",
+    "steps": [
+      "Cantumkan label jelas Proyek Simulasi di footer atau bagian atas README agar transparan bukan klien asli.",
+      "Pastikan tidak ada nomor telepon asli orang lain, alamat pribadi, password, atau API key tertinggal di kode.",
+      "Unggah kode ke repositori GitHub publik lalu terbitkan ke hosting statis (misalnya GitHub Pages, Cloudflare Pages, atau Vercel).",
+      "Buka tautan live dari mode Incognito atau HP teman untuk memastikan tidak perlu login dan gambar tampil normal."
+    ],
+    "output": "Tautan GitHub dan tautan live berawalan https:// yang aktif dan siap dilampirkan.",
+    "commonMistake": "Hanya menyimpan kode di laptop tanpa link live sehingga perekrut atau reviewer tidak bisa langsung mencoba hasilnya.",
+    "hint": "Jika belum sempat deploy, pastikan minimal repo GitHub sudah punya tangkapan layar tampilan HP dan desktop di dalam README.",
+    "tenMin": "Buat satu repositori GitHub bersih, push kode terakhir, lalu pastikan tidak ada file rahasia di dalamnya.",
+    "doneCriteria": [
+      "Link https:// terbuka normal tanpa error 404.",
+      "Ada label tegas Proyek Simulasi di halaman atau README."
+    ]
+  },
+  {
+    "fieldId": "frontend",
+    "day": 7,
+    "short": "Hari 7",
+    "title": "Tulis Studi Kasus Jujur & Kirim Uji Coba",
+    "durationMin": 25,
+    "goal": "Mengubah proyek yang sudah jadi menjadi bukti proses berpikir yang siap dibaca orang lain.",
+    "steps": [
+      "Gunakan generator README.md dan draf LinkedIn untuk merangkum masalah, keputusan teknis, dan batasan proyek.",
+      "Tambahkan 1–2 tangkapan layar asli (ukuran HP dan desktop) agar pembaca langsung melihat hasil tanpa harus klik link.",
+      "Tulis satu hal yang masih kurang atau ingin diperbaiki di iterasi berikutnya—ini menunjukkan kesadaran teknis yang sehat.",
+      "Jika sudah siap, kirim ke satu teman untuk minta 1 masukan jelas dan 1 saran perbaikan."
+    ],
+    "output": "README.md rapi di GitHub serta satu draf post LinkedIn/catatan portofolio siap unggah.",
+    "commonMistake": "Menulis klaim berlebihan seolah proyek ini punya ribuan pengguna nyata atau mengubah proyek latihan menjadi klien fiktif.",
+    "hint": "Cerita paling dipercaya justru sederhana: masalah apa yang diambil, langkah apa yang dipilih, kendala apa yang ditemui, dan bagaimana cara mengatasinya.",
+    "tenMin": "Salin draf README dari generator, isi link repo + link live, lalu simpan ke file README.md di proyekmu.",
+    "doneCriteria": [
+      "README menjelaskan tujuan, fitur, cara menjalankan lokal, dan status Proyek Simulasi.",
+      "Kamu bisa menjelaskan dalam 30 detik keputusan utama yang kamu buat di proyek ini."
+    ]
+  }
+]

@@ -17,22 +17,22 @@ export function Header() {
           className="flex flex-wrap items-center gap-5 text-[0.93rem]"
         >
           <Link
-            href="/#kisah"
+            href="/studio"
             className="text-base-content underline decoration-primary/35 underline-offset-4 hover:text-primary"
           >
-            Kisah
-          </Link>
-          <Link
-            href="/#studio"
-            className="text-base-content underline decoration-primary/35 underline-offset-4 hover:text-primary"
-          >
-            Jejak 7 hari
+            Studio 7 hari
           </Link>
           <Link
             href="/karyawan"
             className="text-base-content underline decoration-primary/35 underline-offset-4 hover:text-primary"
           >
             Jalur karyawan
+          </Link>
+          <Link
+            href="/kisah"
+            className="text-base-content underline decoration-primary/35 underline-offset-4 hover:text-primary"
+          >
+            Kisah
           </Link>
           <Link
             href="/bantuan"

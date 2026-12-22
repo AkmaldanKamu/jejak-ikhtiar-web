@@ -1,5 +1,5 @@
-import { HomeClient } from "@/features/onboarding/HomeClient";
+import { EditorialHome } from "@/features/home/EditorialHome";
 
 export default function HomePage() {
-  return <HomeClient />;
+  return <EditorialHome />;
 }

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "chat-malam",
+    "label": "Chat luar jam kerja",
+    "situation": "Atasan atau rekan mengirim permintaan non-darurat lewat chat malam hari setelah jam pulang.",
+    "whenToUse": "Saat tugas tersebut tidak menghentikan operasional penting malam ini dan bisa dikerjakan besok pagi.",
+    "tones": {
+      "halus": "Terima kasih infonya, Mas/Mbak. Malam ini saya sudah di luar jam kerja dan belum di depan laptop. Besok pagi begitu mulai kerja langsung saya cek dan kabari progresnya ya.",
+      "tegas": "Pesan sudah saya terima. Karena sudah di luar jam operasional, hal ini akan saya tindak lanjuti besok pagi pukul [jam mulai kerja] dan saya beri pembaruan setelahnya.",
+      "formal": "Baik, terima kasih atas arahannya. Permintaan ini telah saya catat dan akan segera saya proses pada jam kerja berikutnya, [hari] pukul [jam mulai kerja]."
+    }
+  },
+  {
+    "id": "revisi-weekend",
+    "label": "Revisi akhir pekan",
+    "situation": "Ada permintaan ubahan atau revisi mendadak di hari Sabtu/Minggu tanpa kesepakatan lembur sebelumnya.",
+    "whenToUse": "Ketika revisi bersifat tambahan atau jadwal tayangnya masih bisa dinegosiasikan ke awal pekan.",
+    "tones": {
+      "halus": "Halo, saya lihat ada catatan revisi tambahan. Hari ini saya sedang libur bersama keluarga dan tidak pegang file kerja. Saya jadwalkan paling awal Senin pagi ya—kira-kira apakah ada bagian paling prioritas yang perlu didahulukan dulu?",
+      "tegas": "Untuk revisi tambahan ini belum bisa saya kerjakan di akhir pekan karena di luar jadwal kerja. Saya akan mulai kerjakan Senin pagi pukul [jam], atau kalau memang mendesak sekali bisa kita diskusikan jadwal kompensasi waktunya.",
+      "formal": "Terima kasih atas masukan revisinya. Mengingat saat ini berada di luar hari kerja operasional, pengerjaan akan dijadwalkan pada hari Senin pukul [jam] dengan estimasi selesai [estimasi]."
+    }
+  },
+  {
+    "id": "di-luar-jobdesk",
+    "label": "Tugas di luar peran",
+    "situation": "Kamu diberi pekerjaan rutin baru yang jauh di luar lingkup peran sementara beban utama sudah penuh.",
+    "whenToUse": "Saat ingin menolak secara konstruktif atau meminta kejelasan prioritas sebelum mengiyakan.",
+    "tones": {
+      "halus": "Saya siap bantu sebisa mungkin, cuma minggu ini fokus saya masih penuh di [tugas utama A] dan [tugas utama B]. Kalau tugas [tugas baru] perlu dikerjakan juga, mana yang sebaiknya digeser jadwalnya dulu ya?",
+      "tegas": "Saat ini kapasitas saya penuh untuk target [tugas utama]. Jika [tugas baru] harus saya ambil, mohon konfirmasi secara tertulis tugas mana yang ditunda atau apakah ada penyesuaian lingkup kerja.",
+      "formal": "Menindaklanjuti permintaan [tugas baru], saat ini prioritas saya berada pada penyelesaian [tugas utama]. Mohon arahan terkait penentuan urutan prioritas dan batas waktu agar kualitas pekerjaan tetap terjaga."
+    }
+  },
+  {
+    "id": "lembur-mendadak",
+    "label": "Diminta lembur dadakan",
+    "situation": "Menjelang jam pulang tiba-tiba diminta menyelesaikan dokumen/fitur hari itu juga.",
+    "whenToUse": "Ketika kamu memang punya komitmen lain di malam hari atau sudah kelelahan setelah kerja seharian.",
+    "tones": {
+      "halus": "Mohon maaf, sore ini saya ada agenda yang tidak bisa digeser setelah jam pulang. Bagian mana yang paling darurat agar bisa saya bereskan versi ringkasnya dalam [30 menit] sebelum selesai, lalu sisanya dilanjutkan besok pagi?",
+      "tegas": "Hari ini saya tidak bisa lembur karena ada kebutuhan di luar jam kerja. Saya bisa menyelesaikan [poin singkat] sebelum jam pulang, dan sisa pekerjaan akan saya lanjutkan esok hari.",
+      "formal": "Mohon izin menginformasikan bahwa saya belum dapat menjalankan lembur hari ini. Saya akan memaksimalkan penyelesaian poin utama sebelum jam berakhir dan melanjutkan sisanya pada hari kerja berikutnya."
+    }
+  },
+  {
+    "id": "follow-up-hak",
+    "label": "Follow-up pembayaran / hak",
+    "situation": "Pembayaran freelance, gaji, atau penggantian biaya kerja melewati tanggal kesepakatan tanpa kabar.",
+    "whenToUse": "Setelah melewati tenggat minimal 1–2 hari kerja dan tetap ingin menjaga hubungan profesional.",
+    "tones": {
+      "halus": "Halo, izin mengingatkan kembali terkait pembayaran/reimburse [nama pekerjaan/periode] sebesar [nominal] yang sebelumnya dijadwalkan tanggal [tanggal]. Apakah ada kendala atau dokumen tambahan yang masih perlu saya lengkapi?",
+      "tegas": "Saya menindaklanjuti tagihan/hak pembayaran [nama pekerjaan/periode] yang sudah melewati tenggat tanggal [tanggal]. Mohon kepastian tanggal pencairannya hari ini agar saya bisa menyesuaikan jadwal berikutnya.",
+      "formal": "Dengan hormat, melalui pesan ini saya bermaksud menindaklanjuti pembayaran [nomor invoice/periode] dengan jatuh tempo [tanggal]. Mohon informasi terkait status proses dan estimasi tanggal penyelesaian."
+    }
+  }
+]
