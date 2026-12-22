@@ -1,0 +1,58 @@
+[
+  {
+    "day": 1,
+    "short": "Hari 1",
+    "title": "Pilih brief dan niatkan",
+    "task": "Ambil brief simulasi di bawah, lalu kerjakan langkah 15 menit pertamamu tanpa mengejar sempurna.",
+    "hint": "Cukup buat repositori atau kerangka file kosong dulu. Berhenti tepat saat fondasi awal sudah ada.",
+    "tenMin": "Tulis saja nama proyek dan 2 kalimat masalah usaha yang ingin kamu bereskan di catatan atau README."
+  },
+  {
+    "day": 2,
+    "short": "Hari 2",
+    "title": "Buat struktur kasar",
+    "task": "Susun kerangka utama halaman (bagian atas, isi inti, dan ajakan tindakan) tanpa memikirkan warna atau hiasan.",
+    "hint": "Bayangkan kamu membuka halaman itu di HP temanmu: info apa yang paling ingin dia lihat dalam 5 detik pertama?",
+    "tenMin": "Tulis urutan 4 bagian halaman dalam bentuk kerangka HTML sederhana."
+  },
+  {
+    "day": 3,
+    "short": "Hari 3",
+    "title": "Isi bagian inti",
+    "task": "Lengkapi bagian utama sesuai brief sampai bisa dibuka utuh dari atas ke bawah (versi kasar boleh).",
+    "hint": "Jangan mencari referensi terlalu lama. Pakai tata letak sederhana yang penting terbaca jelas.",
+    "tenMin": "Selesaikan satu bagian saja, misalnya daftar layanan dan harga."
+  },
+  {
+    "day": 4,
+    "short": "Hari 4",
+    "title": "Rapikan tampilan di HP",
+    "task": "Periksa karyamu di layar kecil. Pastikan ukuran huruf nyaman, jarak lega, dan tidak ada teks terpotong.",
+    "hint": "Kecilkan jendela browser atau buka di HP. Perbaiki 2 hal yang paling mengganggu.",
+    "tenMin": "Perbesar ukuran teks isi dan tambah ruang kosong antar bagian."
+  },
+  {
+    "day": 5,
+    "short": "Hari 5",
+    "title": "Uji alur dan perbaiki 1 cacat",
+    "task": "Coba gunakan karyamu seolah-olah pengunjung baru. Catat dan perbaiki satu kekurangan yang paling terasa.",
+    "hint": "Fokus pada satu masalah nyata saja—misalnya tombol pesan sulit ditemukan atau kalimat membingungkan.",
+    "tenMin": "Baca ulang semua tulisan dan betulkan salah ketik atau tautan rusak."
+  },
+  {
+    "day": 6,
+    "short": "Hari 6",
+    "title": "Cek dan rilis karyamu",
+    "task": "Centang pengecekan mandiri, unggah karyamu, lalu tempel tautan https:// di bawah. Minta komentar teman bersifat opsional.",
+    "hint": "Tidak ada tautan yang memalukan untuk versi pertama. Beri label jelas bahwa ini proyek simulasi.",
+    "tenMin": "Periksa checklist dan simpan tautan repositori publikmu."
+  },
+  {
+    "day": 7,
+    "short": "Hari 7",
+    "title": "Tulis studi kasus simulasi",
+    "task": "Salin draf studi kasus berlabel Proyek Simulasi di bawah, unduh cadangan progresmu, dan catat hambatan terbesarmu.",
+    "hint": "Ceritakan secara jujur apa yang berhasil kamu selesaikan dan bagian mana yang masih ingin kamu perbaiki.",
+    "tenMin": "Salin draf otomatis di bawah dan simpan di README atau draf LinkedIn."
+  }
+]

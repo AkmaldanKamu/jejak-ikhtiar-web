@@ -6,10 +6,21 @@
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-sage: #e8efea;
+  --color-forest: #15241e;
+  --color-amber-soft: #fdf3e1;
+  --color-ink: #17231d;
+  --color-ink-muted: #516058;
+  --color-accent: #165b43;
+  --color-accent-hover: #0f4432;
+  --color-amber-accent: #c98a1c;
+  --color-amber-text: #7c4d00;
+  --color-border: #ddd9cf;
+  --color-danger: #9e2a2b;
+  --color-danger-bg: #fdeeee;
+  
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,7 +31,6 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
 }

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "frontend",
+    "label": "Frontend",
+    "enabled": true,
+    "firstWin": "Buat 1 repositori kosong di GitHub dan tulis 2 kalimat target proyek simulasi di file README.",
+    "deliverable": "Landing page responsif + README penjelasan masalah dan keputusan teknis."
+  },
+  {
+    "id": "uiux",
+    "label": "UI/UX (Segera)",
+    "enabled": false,
+    "firstWin": "Tulis 3 masalah pengguna utama dari brief dan sketsa alur di kertas.",
+    "deliverable": "1 wireframe alur utama + catatan alasan desain."
+  },
+  {
+    "id": "data",
+    "label": "Data (Segera)",
+    "enabled": false,
+    "firstWin": "Siapkan tabel contoh 10 baris dan tulis 3 pertanyaan bisnis.",
+    "deliverable": "Ringkasan temuan 1 halaman + 2 grafik sederhana."
+  },
+  {
+    "id": "copywriting",
+    "label": "Copywriting (Segera)",
+    "enabled": false,
+    "firstWin": "Tulis 3 opsi headline berbeda untuk halaman utama usaha di brief simulasi.",
+    "deliverable": "1 paket naskah halaman produk + penjelasan sudut pandang."
+  }
+]

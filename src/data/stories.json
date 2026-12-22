@@ -1,0 +1,50 @@
+[
+  {
+    "id": "contoh-1",
+    "label": "contoh",
+    "age": "22–25",
+    "ageLabel": "22 tahun",
+    "issue": "Ditolak kerja",
+    "low": "Enam bulan belum mendapat panggilan tetap dan mulai ragu pada kemampuan sendiri.",
+    "process": "Berhenti mengirim lamaran massal, lalu membangun dua proyek simulasi kecil yang bisa dibuka lewat tautan.",
+    "turn": "Mendapat jadwal wawancara teknis pertama setelah melampirkan tautan proyek.",
+    "sourceName": "Contoh tampilan (bukan kisah nyata)",
+    "sourceUrl": null
+  },
+  {
+    "id": "contoh-2",
+    "label": "contoh",
+    "age": "22–25",
+    "ageLabel": "24 tahun",
+    "issue": "Salah jurusan",
+    "low": "Lulus dari bidang non-teknis sementara minat ada di pengolahan data.",
+    "process": "Belajar dasar kueri data secara bertahap dan merangkum studi kasus dari data terbuka.",
+    "turn": "Mulai memahami alur analisis dasar dan lebih siap melamar posisi pemula.",
+    "sourceName": "Contoh tampilan (bukan kisah nyata)",
+    "sourceUrl": null
+  },
+  {
+    "id": "contoh-3",
+    "label": "contoh",
+    "age": "18–21",
+    "ageLabel": "21 tahun",
+    "issue": "Usaha gagal",
+    "low": "Usaha kecil sepi pesanan sehingga modal awal tidak kembali.",
+    "process": "Mencatat ulang kesalahan harga dan cara menulis penawaran produk dengan lebih jelas.",
+    "turn": "Memakai catatan proses tersebut sebagai bahan studi kasus saat melamar posisi pemula.",
+    "sourceName": "Contoh tampilan (bukan kisah nyata)",
+    "sourceUrl": null
+  },
+  {
+    "id": "contoh-4",
+    "label": "contoh",
+    "age": "26–30",
+    "ageLabel": "27 tahun",
+    "issue": "Ditolak kerja",
+    "low": "Sempat terhenti bekerja lebih dari setahun karena urusan keluarga.",
+    "process": "Mengambil satu target mingguan ringan agar ritme kerja kembali tanpa memforsir diri.",
+    "turn": "Berhasil menyusun ulang portofolio mutakhir untuk mulai melamar kembali.",
+    "sourceName": "Contoh tampilan (bukan kisah nyata)",
+    "sourceUrl": null
+  }
+]

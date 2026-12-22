@@ -1,0 +1,17 @@
+[
+  {
+    "id": "lembur",
+    "label": "Lembur mendadak malam",
+    "text": "Halo [Nama], terima kasih sudah mengabari. Untuk tugas tambahan malam ini kapasitas saya sudah penuh, jadi bisa saya kerjakan dan kirim besok pagi pukul 08.30. Apakah jadwal itu masih aman?"
+  },
+  {
+    "id": "luar_jam",
+    "label": "Tugas di luar jam kerja",
+    "text": "Selamat malam [Nama], pesan sudah saya terima. Agar hasilnya rapi, permintaan ini saya masukkan ke daftar prioritas jam kerja besok pagi ya. Jika benar-benar darurat operasional, mohon kabari."
+  },
+  {
+    "id": "akhir_pekan",
+    "label": "Kerja akhir pekan",
+    "text": "Halo [Nama], akhir pekan ini saya sedang tidak bisa online karena agenda pribadi. Saya bisa langsung menindaklanjuti pada Senin pagi. Terima kasih atas pengertiannya."
+  }
+]
