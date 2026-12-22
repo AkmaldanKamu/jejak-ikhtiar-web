@@ -1,0 +1,266 @@
+"use client";
+
+import briefsJson from "@/data/briefs.json";
+import { MAX_IMPACT_CHARS, MAX_IMPACT_ITEMS, MAX_REFLECTION_CHARS, STORAGE_KEY } from "@/lib/constants";
+import { clearLocalState, createDefaultState, loadState, saveState } from "@/lib/storage";
+import type { AgeBucket, BriefBank, FieldId, IssueBucket, JejakState } from "@/types/jejak";
+import { useSyncExternalStore } from "react";
+
+const briefs = briefsJson as BriefBank;
+
+export interface StoreSnapshot {
+  state: JejakState;
+  storageOk: boolean;
+  crisisModalOpen: boolean;
+  softBannerOpen: boolean;
+  softDismissed: boolean;
+}
+
+const SERVER_SNAPSHOT: StoreSnapshot = {
+  state: createDefaultState(),
+  storageOk: true,
+  crisisModalOpen: false,
+  softBannerOpen: false,
+  softDismissed: false,
+};
+
+let clientSnapshot: StoreSnapshot | null = null;
+const listeners = new Set<() => void>();
+let storageListenerAttached = false;
+
+function ensureClientSnapshot(): StoreSnapshot {
+  if (clientSnapshot === null) {
+    const loaded = loadState();
+    clientSnapshot = {
+      state: loaded.state,
+      storageOk: loaded.storageOk,
+      crisisModalOpen: false,
+      softBannerOpen: false,
+      softDismissed: false,
+    };
+  }
+  return clientSnapshot;
+}
+
+function emit(): void {
+  listeners.forEach((listener) => listener());
+}
+
+function handleStorageEvent(event: StorageEvent): void {
+  if (event.key !== STORAGE_KEY && event.key !== null) return;
+  const current = ensureClientSnapshot();
+  const loaded = loadState();
+  clientSnapshot = {
+    ...current,
+    state: loaded.state,
+    storageOk: loaded.storageOk,
+  };
+  emit();
+}
+
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener);
+  if (typeof window !== "undefined" && !storageListenerAttached) {
+    window.addEventListener("storage", handleStorageEvent);
+    storageListenerAttached = true;
+  }
+  return () => {
+    listeners.delete(listener);
+    if (listeners.size === 0 && typeof window !== "undefined" && storageListenerAttached) {
+      window.removeEventListener("storage", handleStorageEvent);
+      storageListenerAttached = false;
+    }
+  };
+}
+
+function getSnapshot(): StoreSnapshot {
+  return ensureClientSnapshot();
+}
+
+function getServerSnapshot(): StoreSnapshot {
+  return SERVER_SNAPSHOT;
+}
+
+function commitState(updater: (prev: JejakState) => JejakState): void {
+  const current = ensureClientSnapshot();
+  const nextState = updater(current.state);
+  const ok = saveState(nextState);
+  clientSnapshot = {
+    ...current,
+    state: nextState,
+    storageOk: ok,
+  };
+  emit();
+}
+
+function makeId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `imp-${Date.now()}-${Math.floor(Math.random() * 1_000_000)}`;
+}
+
+export const jejakActions = {
+  setFieldId(fieldId: FieldId): void {
+    commitState((prev) => ({ ...prev, fieldId }));
+  },
+
+  rerollBrief(): void {
+    commitState((prev) => {
+      const bCount = briefs.businesses.length;
+      const pCount = briefs.problems.length;
+      if (bCount <= 1 && pCount <= 1) return prev;
+
+      let nextB = Math.floor(Math.random() * bCount);
+      let nextP = Math.floor(Math.random() * pCount);
+      if (nextB === prev.briefIndex.business && nextP === prev.briefIndex.problem) {
+        nextB = (nextB + 1) % bCount;
+      }
+
+      return {
+        ...prev,
+        briefIndex: { business: nextB, problem: nextP },
+      };
+    });
+  },
+
+  setCurrentDay(day: number): void {
+    const safeDay = Math.min(7, Math.max(1, Math.trunc(day)));
+    commitState((prev) => ({ ...prev, currentDay: safeDay }));
+  },
+
+  toggleDayCompleted(day: number): void {
+    const safeDay = Math.min(7, Math.max(1, Math.trunc(day)));
+    commitState((prev) => {
+      const isDone = prev.completedDays.includes(safeDay);
+      const completedDays = isDone
+        ? prev.completedDays.filter((d) => d !== safeDay)
+        : [...prev.completedDays, safeDay].sort((a, b) => a - b);
+
+      const currentDay = !isDone && safeDay < 7 ? safeDay + 1 : prev.currentDay;
+      return { ...prev, completedDays, currentDay };
+    });
+  },
+
+  setDay6Check(index: 0 | 1 | 2, checked: boolean): void {
+    commitState((prev) => {
+      const next: [boolean, boolean, boolean] = [...prev.day6Checks];
+      next[index] = checked;
+      return { ...prev, day6Checks: next };
+    });
+  },
+
+  setProjectUrl(projectUrl: string): void {
+    commitState((prev) => ({ ...prev, projectUrl: projectUrl.trim() }));
+  },
+
+  setReflection(text: string): void {
+    commitState((prev) => ({
+      ...prev,
+      reflection: text.slice(0, MAX_REFLECTION_CHARS),
+    }));
+  },
+
+  setAgeFilter(ageFilter: AgeBucket): void {
+    commitState((prev) => ({ ...prev, ageFilter }));
+  },
+
+  setIssueFilter(issueFilter: IssueBucket): void {
+    commitState((prev) => ({ ...prev, issueFilter }));
+  },
+
+  setBoundaryId(boundaryId: string): void {
+    commitState((prev) => ({ ...prev, boundaryId }));
+  },
+
+  addImpact(rawText: string): boolean {
+    const text = rawText.trim().slice(0, MAX_IMPACT_CHARS);
+    if (!text) return false;
+    commitState((prev) => ({
+      ...prev,
+      impacts: [
+        {
+          id: makeId(),
+          text,
+          createdAt: new Date().toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+          }),
+        },
+        ...prev.impacts,
+      ].slice(0, MAX_IMPACT_ITEMS),
+    }));
+    return true;
+  },
+
+  removeImpact(id: string): void {
+    commitState((prev) => ({
+      ...prev,
+      impacts: prev.impacts.filter((item) => item.id !== id),
+    }));
+  },
+
+  setTimerEndAt(timerEndAt: number | null): void {
+    commitState((prev) => ({ ...prev, timerEndAt }));
+  },
+
+  replaceState(nextState: JejakState): void {
+    const current = ensureClientSnapshot();
+    const ok = saveState(nextState);
+    clientSnapshot = {
+      ...current,
+      state: nextState,
+      storageOk: ok,
+    };
+    emit();
+  },
+
+  wipeAllData(): boolean {
+    const ok = clearLocalState();
+    clientSnapshot = {
+      state: createDefaultState(),
+      storageOk: ok,
+      crisisModalOpen: false,
+      softBannerOpen: false,
+      softDismissed: false,
+    };
+    emit();
+    return ok;
+  },
+
+  openCrisisModal(): void {
+    const current = ensureClientSnapshot();
+    if (current.crisisModalOpen) return;
+    clientSnapshot = { ...current, crisisModalOpen: true };
+    emit();
+  },
+
+  closeCrisisModal(): void {
+    const current = ensureClientSnapshot();
+    if (!current.crisisModalOpen) return;
+    clientSnapshot = { ...current, crisisModalOpen: false };
+    emit();
+  },
+
+  showSoftBanner(): void {
+    const current = ensureClientSnapshot();
+    if (current.softDismissed || current.softBannerOpen) return;
+    clientSnapshot = { ...current, softBannerOpen: true };
+    emit();
+  },
+
+  dismissSoftBanner(): void {
+    const current = ensureClientSnapshot();
+    clientSnapshot = { ...current, softBannerOpen: false, softDismissed: true };
+    emit();
+  },
+};
+
+export function useJejakStore() {
+  const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  return {
+    ...snapshot,
+    actions: jejakActions,
+  };
+}
