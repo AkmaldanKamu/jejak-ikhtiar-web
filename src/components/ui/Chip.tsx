@@ -12,15 +12,15 @@ export function Chip({
   ...props
 }: ChipProps) {
   const stateClasses = active
-    ? "border-accent bg-accent text-white"
-    : "border-border bg-surface text-ink hover:border-accent";
+    ? "btn-primary"
+    : "btn-outline border-base-300 bg-base-100 text-base-content hover:border-primary hover:bg-secondary hover:text-base-content";
 
   return (
     <button
       type={type}
       disabled={disabled}
       aria-pressed={active}
-      className={`rounded-full border px-3.5 py-2 text-[0.92rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 ${stateClasses} ${className}`.trim()}
+      className={`btn btn-sm rounded-full font-semibold transition-transform active:scale-[0.98] ${stateClasses} ${className}`.trim()}
       {...props}
     />
   );

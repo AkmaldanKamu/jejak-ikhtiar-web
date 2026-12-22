@@ -7,6 +7,7 @@ import boundariesJson from "@/data/boundaries.json";
 import { useJejakStore } from "@/hooks/useJejakStore";
 import { detectCrisisLevel } from "@/lib/crisis";
 import type { BoundaryTemplate } from "@/types/jejak";
+import { MessageSquare } from "lucide-react";
 import { useState } from "react";
 
 const boundaries = boundariesJson as BoundaryTemplate[];
@@ -35,7 +36,10 @@ export function BoundaryDrafter() {
 
   return (
     <div>
-      <h2 className="mb-3 text-[1.12rem] font-bold text-ink">1. Draf batas jam kerja</h2>
+      <h2 className="mb-3 flex items-center gap-2 font-display text-[1.25rem] font-semibold text-base-content">
+        <MessageSquare className="h-5 w-5 text-primary" strokeWidth={1.9} />
+        1. Draf batas jam kerja
+      </h2>
       <div className="mb-3 flex flex-wrap gap-2">
         {boundaries.map((item) => (
           <Chip
@@ -51,8 +55,10 @@ export function BoundaryDrafter() {
         ))}
       </div>
 
-      <label className="block text-[0.93rem] font-semibold text-ink">
-        Edit sesuai kebutuhan lalu salin:
+      <fieldset className="fieldset">
+        <legend className="fieldset-legend text-[0.92rem] font-semibold text-base-content">
+          Edit sesuai kebutuhan lalu salin
+        </legend>
         <GuardedTextarea
           value={currentText}
           onChange={(event) => {
@@ -60,14 +66,14 @@ export function BoundaryDrafter() {
             setDrafts((prev) => ({ ...prev, [activeTemplate.id]: value }));
           }}
         />
-      </label>
+      </fieldset>
 
       <div className="mt-2.5 flex flex-wrap items-center gap-3">
         <Button size="sm" onClick={handleCopy}>
           Salin draf pesan
         </Button>
         {status && (
-          <span role="status" className="text-sm text-accent">
+          <span role="status" className="text-sm text-primary">
             {status}
           </span>
         )}

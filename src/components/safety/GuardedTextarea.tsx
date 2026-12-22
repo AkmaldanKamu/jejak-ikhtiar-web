@@ -65,7 +65,7 @@ export function GuardedTextarea({
     <textarea
       onChange={handleChange}
       onBlur={handleBlur}
-      className={`mt-1.5 min-h-24 w-full resize-y rounded-lg border border-[#cfc9bc] bg-surface px-3 py-2.5 text-[0.95rem] text-ink focus:border-accent focus:outline-2 focus:outline-accent/25 ${className}`.trim()}
+      className={`textarea min-h-24 w-full resize-y border-[#cfc9bc] bg-base-100 text-[0.95rem] text-base-content focus:border-primary focus:outline-primary/20 ${className}`.trim()}
       {...props}
     />
   );

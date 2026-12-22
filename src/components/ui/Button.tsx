@@ -3,19 +3,20 @@ import type { ButtonHTMLAttributes } from "react";
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "md" | "sm";
 
-const BASE_CLASSES =
-  "inline-flex items-center justify-center gap-2 rounded-lg border font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50";
+const BASE_CLASSES = "btn gap-2 font-bold transition-transform active:scale-[0.98]";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: "border-transparent bg-accent text-white hover:bg-accent-hover",
-  secondary: "border-border bg-surface text-ink hover:border-ink",
-  ghost: "border-transparent bg-transparent text-ink-muted underline underline-offset-4 hover:text-ink",
-  danger: "border-[#e4b6b6] bg-transparent text-danger hover:bg-danger-bg",
+  primary: "btn-primary",
+  secondary:
+    "btn-outline border-base-300 bg-base-100 text-base-content hover:border-base-content hover:bg-base-200 hover:text-base-content",
+  ghost:
+    "btn-ghost text-ink-muted underline underline-offset-4 hover:bg-transparent hover:text-base-content",
+  danger: "btn-outline btn-error hover:text-error-content",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  md: "px-5 py-3 text-[0.96rem]",
-  sm: "px-3.5 py-2 text-sm",
+  md: "",
+  sm: "btn-sm",
 };
 
 export function buttonClassName(

@@ -45,23 +45,23 @@ export function VerseBand({ isStuck = false }: VerseBandProps) {
   return (
     <section
       aria-label="Ayat penguat"
-      className="border-y border-[#d7e2da] bg-sage py-10 text-center"
+      className="border-y border-[#cfdbd2] bg-secondary py-11 text-center"
     >
-      <div className="mx-auto w-[min(920px,100%-32px)] rounded-2xl border border-[#d2dfd6] bg-surface/65 px-6 py-7 shadow-[0_8px_28px_rgba(23,35,29,0.04)] backdrop-blur-[2px]">
+      <div className="mx-auto w-[min(860px,100%-32px)]">
         <p
           dir="rtl"
           lang="ar"
-          className="mx-auto mb-3 max-w-[760px] font-arabic text-[clamp(1.6rem,3.2vw,2.25rem)] leading-[2.15] tracking-normal text-ink"
+          className="mx-auto mb-3 max-w-[760px] font-arabic text-[clamp(1.6rem,3.3vw,2.25rem)] leading-[2.15] tracking-normal text-base-content"
         >
           {activeVerse.arabic}
         </p>
 
-        <p className="mx-auto max-w-[64ch] font-display text-[1.03rem] leading-relaxed text-ink/90">
+        <p className="mx-auto max-w-[62ch] font-display text-[1.06rem] leading-relaxed text-base-content/90">
           “{activeVerse.translation}”
         </p>
 
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-[0.83rem] text-ink-muted">
-          <span className="rounded-full bg-sage px-3 py-1 font-semibold text-accent">
+          <span className="badge badge-soft badge-primary font-semibold">
             {activeVerse.ref}
           </span>
           <span>{activeVerse.source}</span>
@@ -70,7 +70,7 @@ export function VerseBand({ isStuck = false }: VerseBandProps) {
             size="sm"
             disabled={loading}
             onClick={handleRefresh}
-            className="gap-1.5 px-2 py-1 text-[0.82rem]"
+            className="gap-1.5 px-2 text-[0.82rem]"
           >
             <RefreshCw
               className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
@@ -81,7 +81,7 @@ export function VerseBand({ isStuck = false }: VerseBandProps) {
         </div>
 
         {status && (
-          <p role="status" className="mt-2 text-[0.82rem] text-accent">
+          <p role="status" className="mt-2 text-[0.82rem] text-primary">
             {status}
           </p>
         )}

@@ -38,9 +38,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="id"
+      data-theme="jejak"
       className={`${fraunces.variable} ${plusJakartaSans.variable} ${amiri.variable} scroll-smooth`}
     >
-      <body className="flex min-h-screen flex-col bg-bg font-sans text-ink antialiased">
+      <body className="flex min-h-screen flex-col bg-base-200 font-sans text-base-content antialiased">
         <Header />
         <SoftBanner />
         <main className="flex-1">{children}</main>

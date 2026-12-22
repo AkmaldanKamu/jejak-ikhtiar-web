@@ -37,22 +37,21 @@ export function HeroStart() {
   }
 
   return (
-    <div>
-      <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface/85 px-3 py-1 text-xs font-semibold text-ink-muted shadow-[0_2px_10px_rgba(23,35,29,0.04)] motion-safe:animate-enter-up">
-        <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-        Tanpa akun · Catatanmu disimpan di perangkatmu
-      </div>
+    <div className="lg:pt-2">
+      <p className="mb-3 text-xs font-bold tracking-[0.08em] uppercase text-primary motion-safe:animate-enter-up">
+        Tanpa akun · Catatan tersimpan di perangkatmu
+      </p>
 
-      <h1 className="mb-4 font-display text-[clamp(2.1rem,4.6vw,3.35rem)] leading-[1.08] font-semibold tracking-[-0.025em] text-ink motion-safe:animate-enter-up [animation-delay:40ms]">
+      <h1 className="mb-4 font-display text-[clamp(2.15rem,4.7vw,3.4rem)] leading-[1.06] font-semibold tracking-[-0.025em] text-base-content motion-safe:animate-enter-up [animation-delay:50ms]">
         Belum punya bukti karya? Buat satu, mulai 15 menit hari ini.
       </h1>
 
-      <p className="mb-6 max-w-[52ch] text-[1.02rem] leading-relaxed text-ink-muted motion-safe:animate-enter-up [animation-delay:90ms]">
-        Untuk pencari kerja dan mahasiswa akhir. Kamu dapat satu langkah kecil sekarang, lalu satu proyek simulasi dalam 7 hari—tanpa rasa bersalah kalau sempat bolong.
+      <p className="mb-6 max-w-[50ch] text-[1.02rem] leading-relaxed text-ink-muted motion-safe:animate-enter-up [animation-delay:100ms]">
+        Untuk pencari kerja dan mahasiswa akhir. Kamu dapat satu langkah kecil sekarang, lalu satu proyek simulasi dalam 7 hari—tanpa reset kalau sempat bolong.
       </p>
 
-      <div className="mb-4 motion-safe:animate-enter-up [animation-delay:140ms]">
-        <span id="field-label" className="mb-2.5 block text-[0.94rem] font-bold text-ink">
+      <div className="mb-5 motion-safe:animate-enter-up [animation-delay:150ms]">
+        <span id="field-label" className="mb-2.5 block text-[0.93rem] font-bold text-base-content">
           1. Bidang apa yang kamu incar?
         </span>
         <div role="group" aria-labelledby="field-label" className="flex flex-wrap gap-2">
@@ -66,7 +65,6 @@ export function HeroStart() {
                 onClick={() => {
                   if (field.enabled) actions.setFieldId(field.id);
                 }}
-                className="inline-flex items-center gap-1.5 active:scale-[0.98]"
               >
                 <Icon className="h-4 w-4 shrink-0" strokeWidth={1.9} />
                 {field.label}
@@ -76,24 +74,24 @@ export function HeroStart() {
         </div>
       </div>
 
-      <div className="my-5 rounded-r-xl border-l-[3px] border-accent bg-surface/80 py-3 pr-4 pl-4 text-[0.95rem] text-ink shadow-[0_6px_22px_rgba(23,35,29,0.04)] motion-safe:animate-enter-up [animation-delay:190ms]">
-        <strong className="mb-0.5 block text-sm font-bold text-accent">
+      <div className="my-5 border-l-[3px] border-primary py-1 pl-4 text-[0.96rem] text-base-content motion-safe:animate-enter-up [animation-delay:200ms]">
+        <strong className="mb-0.5 block text-xs font-bold tracking-wide uppercase text-primary">
           Aksi 15 menit pertamamu hari ini
         </strong>
         {activeField.firstWin}
       </div>
 
-      <div className="motion-safe:animate-enter-up [animation-delay:240ms]">
-        <Button onClick={handleStart} className="shadow-[0_8px_24px_rgba(22,91,67,0.22)] active:scale-[0.98]">
+      <div className="motion-safe:animate-enter-up [animation-delay:250ms]">
+        <Button onClick={handleStart}>
           Mulai 15 menit pertama
           <ArrowRight className="h-4 w-4" strokeWidth={2.2} />
         </Button>
 
-        <p className="mt-3.5 text-[0.92rem] text-ink-muted">
+        <p className="mt-4 text-[0.92rem] text-ink-muted">
           Sudah bekerja dan mulai lelah?{" "}
           <Link
             href="/karyawan"
-            className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:text-accent-hover"
+            className="font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary-hover"
           >
             Masuk ke jalur karyawan
           </Link>

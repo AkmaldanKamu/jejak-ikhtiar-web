@@ -12,7 +12,7 @@ export function BriefCard({
   deliverable,
 }: BriefCardProps) {
   return (
-    <div className="my-4 space-y-2 rounded-lg bg-bg px-4.5 py-4 text-[0.95rem] text-ink">
+    <div className="my-4 space-y-2 border-l-[3px] border-primary/40 bg-base-200/75 px-4.5 py-4 text-[0.95rem] text-base-content">
       <p>
         <strong>Brief proyek simulasi ({fieldLabel}):</strong> {business}.
       </p>

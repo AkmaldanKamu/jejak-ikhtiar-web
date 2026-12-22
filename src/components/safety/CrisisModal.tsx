@@ -4,6 +4,7 @@ import { Button, buttonClassName } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { useJejakStore } from "@/hooks/useJejakStore";
 import { HEALING119_URL, HOTLINE_LABEL, HOTLINE_TEL } from "@/lib/constants";
+import { ExternalLink, PhoneCall } from "lucide-react";
 
 export function CrisisModal() {
   const { crisisModalOpen, actions } = useJejakStore();
@@ -14,10 +15,10 @@ export function CrisisModal() {
       onClose={actions.closeCrisisModal}
       titleId="crisis-modal-title"
     >
-      <h2 id="crisis-modal-title" className="mb-2.5 text-xl font-extrabold tracking-tight text-ink">
+      <h2 id="crisis-modal-title" className="mb-2.5 text-2xl font-semibold tracking-tight text-base-content">
         Kamu tidak harus menghadapi ini sendirian
       </h2>
-      <p className="mb-3 text-[0.96rem] text-ink">
+      <p className="mb-3 text-[0.96rem] text-base-content">
         Sepertinya kamu sedang melewati masa yang sangat berat. Kita jeda dulu rencana karyanya—keselamatanmu jauh lebih penting sekarang.
       </p>
       <p className="mb-5 text-sm text-ink-muted">
@@ -30,12 +31,14 @@ export function CrisisModal() {
           rel="noopener noreferrer"
           className={buttonClassName("primary", "md", "w-full")}
         >
+          <ExternalLink className="h-4 w-4" strokeWidth={2} />
           Buka healing119.id (Chat WhatsApp)
         </a>
         <a
           href={HOTLINE_TEL}
           className={buttonClassName("secondary", "md", "w-full")}
         >
+          <PhoneCall className="h-4 w-4" strokeWidth={2} />
           Telepon {HOTLINE_LABEL}
         </a>
         <Button variant="ghost" onClick={actions.closeCrisisModal} className="w-full">

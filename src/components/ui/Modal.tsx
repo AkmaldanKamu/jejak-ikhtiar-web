@@ -31,17 +31,15 @@ export function Modal({ open, onClose, titleId, children }: ModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-forest/60 p-4 motion-safe:animate-fade-in"
+      className="modal modal-open bg-forest/60 p-4 motion-safe:animate-fade-in"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
     >
-      <div className="w-full max-w-[520px] rounded-xl bg-surface p-7 shadow-2xl motion-safe:animate-modal-in">
+      <div className="modal-box max-w-[520px] border border-base-300 bg-base-100 p-7 motion-safe:animate-modal-in">
         {children}
       </div>
+      <div className="modal-backdrop" onClick={onClose} aria-hidden="true" />
     </div>
   );
 }

@@ -64,21 +64,21 @@ export function DataControls() {
   }
 
   return (
-    <div className="mt-6 border-t border-border pt-4.5">
+    <div className="mt-6 border-t border-base-300 pt-4.5">
       <div className="flex flex-wrap items-center justify-between gap-4 text-sm">
-        <label className="flex cursor-pointer items-center gap-2 text-ink-muted">
+        <label className="label cursor-pointer gap-2 whitespace-normal text-ink-muted">
           <input
             type="checkbox"
             checked={includeFreeText}
             onChange={(event) => setIncludeFreeText(event.target.checked)}
-            className="h-4 w-4 accent-accent"
+            className="checkbox checkbox-sm checkbox-primary"
           />
           <span>
             Sertakan catatan bebas saat unduh cadangan (biarkan mati di perangkat pinjaman)
           </span>
         </label>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <Button variant="secondary" size="sm" onClick={handleExport}>
             Unduh cadangan (.json)
           </Button>
@@ -100,7 +100,7 @@ export function DataControls() {
       {status.text && (
         <p
           role="status"
-          className={`mt-2.5 text-sm ${status.isError ? "text-danger" : "text-accent"}`}
+          className={`mt-2.5 text-sm ${status.isError ? "text-error" : "text-primary"}`}
         >
           {status.text}
         </p>

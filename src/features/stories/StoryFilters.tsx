@@ -16,9 +16,11 @@ export function StoryFilters() {
   const { state, actions } = useJejakStore();
 
   return (
-    <div className="mb-4.5 flex flex-wrap gap-5">
+    <div className="space-y-4">
       <div>
-        <span className="mb-1.5 block text-[0.85rem] font-bold text-ink">Filter umur</span>
+        <span className="mb-1.5 block text-[0.83rem] font-bold tracking-wide uppercase text-ink-muted">
+          Filter umur
+        </span>
         <div className="flex flex-wrap gap-2">
           {AGE_OPTIONS.map((age) => (
             <Chip
@@ -33,7 +35,9 @@ export function StoryFilters() {
       </div>
 
       <div>
-        <span className="mb-1.5 block text-[0.85rem] font-bold text-ink">Filter masalah</span>
+        <span className="mb-1.5 block text-[0.83rem] font-bold tracking-wide uppercase text-ink-muted">
+          Filter masalah
+        </span>
         <div className="flex flex-wrap gap-2">
           {ISSUE_OPTIONS.map((issue) => (
             <Chip
