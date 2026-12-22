@@ -139,22 +139,23 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
             </span>
           </div>
 
-          <h3 className="mb-2 text-[1.12rem] font-bold text-ink">
-            {dayInfo.short}: {dayInfo.title}
-          </h3>
-          <p className="mb-3 text-[0.96rem] text-ink">{dayInfo.task}</p>
+          <div key={dayInfo.day} className="motion-safe:animate-fade-in">
+            <h3 className="mb-2 text-[1.12rem] font-bold text-ink">
+              {dayInfo.short}: {dayInfo.title}
+            </h3>
+            <p className="mb-3 text-[0.96rem] text-ink">{dayInfo.task}</p>
 
-          {dayInfo.day <= 6 && (
-            <BriefCard
-              fieldLabel={activeField.label}
-              business={briefBusiness}
-              problem={briefProblem}
-              deliverable={activeField.deliverable}
-            />
-          )}
+            {dayInfo.day <= 6 && (
+              <BriefCard
+                fieldLabel={activeField.label}
+                business={briefBusiness}
+                problem={briefProblem}
+                deliverable={activeField.deliverable}
+              />
+            )}
 
-          {dayInfo.day === 6 && (
-            <div className="my-4 space-y-4">
+            {dayInfo.day === 6 && (
+              <div className="my-4 space-y-4">
               <ul className="m-0 list-none divide-y divide-[#efede7] p-0">
                 {DAY6_CHECKLIST.map((label, idx) => {
                   const checkIdx = idx as 0 | 1 | 2;
@@ -205,17 +206,18 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
                   {urlMsg.text}
                 </p>
               )}
-            </div>
-          )}
+              </div>
+            )}
 
-          {dayInfo.day === 7 && (
-            <CaseStudyDraft
-              fieldLabel={activeField.label}
-              business={briefBusiness}
-              problem={briefProblem}
-              deliverable={activeField.deliverable}
-            />
-          )}
+            {dayInfo.day === 7 && (
+              <CaseStudyDraft
+                fieldLabel={activeField.label}
+                business={briefBusiness}
+                problem={briefProblem}
+                deliverable={activeField.deliverable}
+              />
+            )}
+          </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-2.5">
             <Button
@@ -233,7 +235,7 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
           </div>
 
           {stuckOpen && (
-            <div className="mt-3.5 space-y-2 rounded-r-lg border-l-[3px] border-amber-accent bg-amber-soft px-4 py-3.5 text-[0.94rem] text-ink">
+            <div className="mt-3.5 space-y-2 rounded-r-lg border-l-[3px] border-amber-accent bg-amber-soft px-4 py-3.5 text-[0.94rem] text-ink motion-safe:animate-enter-soft">
               <p>
                 <strong>Petunjuk kecil:</strong> {dayInfo.hint}
               </p>
