@@ -35,7 +35,7 @@ export function StoryList() {
                 Mereka juga pernah mentok
               </h2>
               <p className="max-w-[52ch] text-[0.96rem] text-ink-muted">
-                Contoh tampilan, bukan kisah nyata. Ganti dengan kisah berizin dan bersumber sebelum rilis publik.{" "}
+                Contoh tampilan, bukan kisah nyata. {" "}
                 <a
                   href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
                     "Permintaan Hapus Kisah Jejak Ikhtiar",

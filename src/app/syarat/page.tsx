@@ -10,7 +10,7 @@ export default function SyaratPage() {
     <article className="mx-auto w-[min(760px,100%-32px)] space-y-6 py-12 text-[0.97rem] text-ink">
       <header className="border-b border-border pb-5">
         <h1 className="mb-2 text-3xl font-extrabold tracking-tight">Syarat &amp; batasan penggunaan</h1>
-        <p className="text-ink-muted">Ringkasan jujur tentang apa yang bisa dan tidak bisa diberikan platform ini.</p>
+        <p className="text-ink-muted">Batasan layanan ini</p>
       </header>
 
       <section className="space-y-2">

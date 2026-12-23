@@ -17,7 +17,7 @@ export default function TentangPage() {
 
       <section className="space-y-3 text-ink-muted">
         <p>
-          Jejak Ikhtiar dibuat untuk membantu pencari kerja, lulusan baru, peralih karier, dan pekerja yang sedang merasa buntu agar bisa kembali bergerak lewat satu langkah kecil 15 menit—tanpa ceramah kosong dan tanpa kewajiban membuat akun.
+          Jejak Ikhtiar dibuat untuk membantu pencari kerja, lulusan baru, peralih karier, dan pekerja yang sedang merasa buntu agar bisa kembali bergerak lewat satu langkah kecil 15 menit—tanpa kewajiban membuat akun.
         </p>
         <p>
           Studio 7 Hari kini mencakup lima bidang yang tidak hanya berfokus pada pemrograman:{" "}

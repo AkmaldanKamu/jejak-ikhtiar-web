@@ -74,7 +74,7 @@ export function DataControls() {
             className="checkbox checkbox-sm checkbox-primary"
           />
           <span>
-            Sertakan catatan bebas saat unduh cadangan (biarkan mati di perangkat pinjaman)
+            Sertakan catatan bebas saat unduh cadangan (Jangan centang di perangkat orang lain)
           </span>
         </label>
 

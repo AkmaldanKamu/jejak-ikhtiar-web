@@ -21,7 +21,7 @@ export default function KaryawanPage() {
             Jalur karyawan
           </h1>
           <p className="max-w-[58ch] text-[0.98rem] text-ink-muted">
-            Draf batas jam kerja, catatan dampak, dan jeda fokus.
+            Balas chat lembur dengan sopan dan catat hasil kerjamu.
           </p>
         </div>
         <Link
