@@ -41,17 +41,32 @@ export function ProgressStepper() {
           <h2 className="font-display text-[1.35rem] font-semibold tracking-tight text-white">
             Jejak 7 harimu
           </h2>
-          <span className="badge badge-sm border-[#f3c96b]/35 bg-[#f3c96b]/15 font-semibold text-[#f3c96b]">
+          <span
+            className="badge badge-sm font-semibold text-[var(--hero-accent)]"
+            style={{
+              borderColor:
+                "color-mix(in srgb, var(--hero-accent) 35%, transparent)",
+              backgroundColor:
+                "color-mix(in srgb, var(--hero-accent) 15%, transparent)",
+            }}
+          >
             {completedCount}/7 selesai
           </span>
         </div>
 
-        <progress
-          className="progress progress-accent mt-1 mb-3 h-1.5 w-full bg-white/15"
-          value={percent}
-          max={100}
+        <div
+          role="progressbar"
           aria-label="Persentase penyelesaian 7 hari"
-        />
+          aria-valuenow={percent}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          className="mt-1 mb-3 h-1.5 w-full overflow-hidden rounded-full bg-white/15"
+        >
+          <div
+            className="h-full rounded-full bg-[var(--hero-accent)] transition-all duration-300"
+            style={{ width: `${percent}%` }}
+          />
+        </div>
 
         <ul className="steps steps-vertical w-full text-left">
           {sprintDays.map((day) => {
@@ -65,17 +80,17 @@ export function ProgressStepper() {
                   isDone
                     ? "step-primary"
                     : isActive
-                      ? "step-accent"
+                      ? "step-accent before:!bg-[var(--hero-accent)]"
                       : "before:!bg-white/15"
                 }`}
               >
                 <span
                   className={`step-icon !h-6 !w-6 !border-0 ${
                     isDone
-                      ? "!bg-neutral text-[#42b883]"
+                      ? "!bg-primary !text-primary-content"
                       : isActive
-                        ? "!bg-accent !text-neutral"
-                        : "!bg-white/12 !text-[#b7c7be]"
+                        ? "!bg-[var(--hero-accent)] !text-[var(--hero-accent-ink)]"
+                        : "!bg-white/12 !text-[var(--hero-subtle)]"
                   }`}
                 >
                   {isDone ? (
@@ -88,17 +103,20 @@ export function ProgressStepper() {
                   type="button"
                   onClick={() => {
                     actions.setCurrentDay(day.day);
-                    document.getElementById("studio")?.scrollIntoView({ behavior: "smooth" });
+                    document
+                      .getElementById("studio")
+                      ?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className={`w-full cursor-pointer py-1 text-left text-[0.92rem] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3c96b] ${
+                  className={`w-full cursor-pointer py-1 text-left text-[0.92rem] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hero-accent)] ${
                     isDone
-                      ? "text-[#d8ebe0]"
+                      ? "text-[var(--hero-muted)]"
                       : isActive
-                        ? "font-bold text-[#f3c96b]"
-                        : "text-[#b7c7be]"
+                        ? "font-bold text-[var(--hero-accent)]"
+                        : "text-[var(--hero-subtle)]"
                   }`}
                 >
-                  <strong className="font-semibold">{day.short}.</strong> {day.title}
+                  <strong className="font-semibold">{day.short}.</strong>{" "}
+                  {day.title}
                 </button>
               </li>
             );
@@ -107,8 +125,10 @@ export function ProgressStepper() {
 
         <div className="divider my-1 before:bg-white/12 after:bg-white/12" />
 
-        <p className="text-[0.86rem] leading-relaxed text-[#b7c7be]">
-          <strong className="text-white">Hasil yang kamu bawa pulang:</strong> 1 bukti karya simulasi + draf studi kasus siap dilampirkan ke portofolio, dokumen lamaran, atau LinkedIn.
+        <p className="text-[0.86rem] leading-relaxed text-[var(--hero-subtle)]">
+          <strong className="text-white">Hasil yang kamu bawa pulang:</strong> 1
+          bukti karya simulasi + draf studi kasus siap dilampirkan ke portofolio,
+          dokumen lamaran, atau LinkedIn.
         </p>
       </div>
     </aside>
