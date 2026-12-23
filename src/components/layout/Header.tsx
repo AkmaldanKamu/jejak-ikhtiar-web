@@ -1,7 +1,8 @@
 "use client";
 
 import { PaletteSwitcher } from "@/components/ui/PaletteSwitcher";
-import { Compass, HeartHandshake, Menu, X } from "lucide-react";
+import { HeartHandshake, Menu, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -24,9 +25,14 @@ export function Header() {
           onClick={() => setMenuOpen(false)}
           className="flex shrink-0 items-center gap-2.5 text-base-content no-underline"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-content">
-            <Compass className="h-4.5 w-4.5" strokeWidth={2} />
-          </span>
+          <Image
+            src="/images/logo-jejak-ikhtiar.webp"
+            alt="Logo Jejak Ikhtiar"
+            width={40}
+            height={40}
+            loading="eager"
+            className="h-10 w-10 shrink-0 rounded-lg object-contain"
+          />
           <span className="font-display text-xl font-semibold tracking-tight">
             Jejak Ikhtiar
           </span>

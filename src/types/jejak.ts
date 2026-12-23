@@ -1,5 +1,14 @@
 export type FieldId = "frontend" | "uiux" | "data" | "copywriting" | "admin";
-export type VerseKey = "anjam" | "insyirah56" | "insyirah78";
+export type VerseContext = "home" | "studio" | "stuck" | "karyawan" | "kisah";
+export type VerseKey =
+  | "anjam"
+  | "insyirah56"
+  | "insyirah78"
+  | "rad11"
+  | "baqarah286"
+  | "aliimran139"
+  | "talaq23"
+  | "qasas77";
 export type CrisisLevel = "none" | "soft" | "severe";
 export type StoryLabel = "contoh" | "arsip_publik" | "anonim_berizin";
 export type AgeBucket = "Semua" | "18–21" | "22–25" | "26–30";
@@ -68,6 +77,9 @@ export interface VerseEntry {
   surah: number;
   ayatNumbers: number[];
   ref: string;
+  tag?: string;
+  contexts?: VerseContext[];
+  themeNote?: string;
   arabic: string;
   translation: string;
   source: string;
@@ -120,3 +132,4 @@ export interface JejakState {
   impacts: ImpactEntry[];
   timerEndAt: number | null;
 }
+
