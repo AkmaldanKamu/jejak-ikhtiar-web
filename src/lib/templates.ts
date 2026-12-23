@@ -1,7 +1,7 @@
-import type { RichBriefPack } from "@/types/content-v2";
+import type { BriefPack } from "@/types/jejak";
 
 export interface TemplateInput {
-  brief: RichBriefPack;
+  brief: BriefPack;
   liveUrl?: string;
   repoUrl?: string;
   reflection?: string;
@@ -91,7 +91,7 @@ export function generateFollowUpEmail({
   const link = liveUrl?.trim() || "[tautan live proyek]";
 
   return [
-    "Subjek: Tindak lanjut lamaran posisi Frontend — [Nama Anda]",
+    `Subjek: Tindak lanjut lamaran posisi Frontend — ${sender}`,
     "",
     "Halo Bapak/Ibu [Nama Recruiter / Tim Rekrutmen],",
     "",

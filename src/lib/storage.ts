@@ -13,7 +13,7 @@ import { isSafeHttpsUrl } from "@/lib/validators";
 import type {
   AgeBucket,
   BoundaryTemplate,
-  BriefBank,
+  BriefPack,
   FieldId,
   FieldOption,
   ImpactEntry,
@@ -22,8 +22,14 @@ import type {
 } from "@/types/jejak";
 
 const fields = fieldsJson as FieldOption[];
-const briefs = briefsJson as BriefBank;
+const briefs = briefsJson as BriefPack[];
 const boundaries = boundariesJson as BoundaryTemplate[];
+
+const LEGACY_BOUNDARY_MAP: Record<string, string> = {
+  lembur: "lembur-mendadak",
+  luar_jam: "chat-malam",
+  akhir_pekan: "revisi-weekend",
+};
 
 const VALID_AGES: AgeBucket[] = ["Semua", "18–21", "22–25", "26–30"];
 const VALID_ISSUES: IssueBucket[] = [
@@ -46,7 +52,7 @@ export function createDefaultState(): JejakState {
     reflection: "",
     ageFilter: "Semua",
     issueFilter: "Semua",
-    boundaryId: boundaries[0]?.id ?? "lembur",
+    boundaryId: boundaries[0]?.id ?? "chat-malam",
     impacts: [],
     timerEndAt: null,
   };
@@ -83,7 +89,6 @@ export function validateAndNormalizeState(input: unknown): JejakState {
   const base = createDefaultState();
   if (!isRecord(input)) return base;
 
-  // Titik migrasi skema untuk versi mendatang (mis. v1 -> v2)
   if (
     typeof input.fieldId === "string" &&
     fields.some((f) => f.id === input.fieldId && f.enabled)
@@ -93,13 +98,10 @@ export function validateAndNormalizeState(input: unknown): JejakState {
 
   if (isRecord(input.briefIndex)) {
     const b = Number(input.briefIndex.business);
-    const p = Number(input.briefIndex.problem);
-    if (Number.isInteger(b) && b >= 0 && b < briefs.businesses.length) {
+    if (Number.isInteger(b) && b >= 0 && b < briefs.length) {
       base.briefIndex.business = b;
     }
-    if (Number.isInteger(p) && p >= 0 && p < briefs.problems.length) {
-      base.briefIndex.problem = p;
-    }
+    base.briefIndex.problem = 0;
   }
 
   if (
@@ -149,11 +151,11 @@ export function validateAndNormalizeState(input: unknown): JejakState {
     base.issueFilter = input.issueFilter as IssueBucket;
   }
 
-  if (
-    typeof input.boundaryId === "string" &&
-    boundaries.some((b) => b.id === input.boundaryId)
-  ) {
-    base.boundaryId = input.boundaryId;
+  if (typeof input.boundaryId === "string") {
+    const mapped = LEGACY_BOUNDARY_MAP[input.boundaryId] ?? input.boundaryId;
+    if (boundaries.some((b) => b.id === mapped)) {
+      base.boundaryId = mapped;
+    }
   }
 
   base.impacts = normalizeImpacts(input.impacts);

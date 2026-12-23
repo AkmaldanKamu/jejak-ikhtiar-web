@@ -8,6 +8,7 @@ export type IssueBucket =
   | "Ditolak kerja"
   | "Salah jurusan"
   | "Usaha gagal";
+export type BoundaryTone = "halus" | "tegas" | "formal";
 
 export interface BriefIndex {
   business: number;
@@ -28,18 +29,38 @@ export interface FieldOption {
   deliverable: string;
 }
 
-export interface BriefBank {
-  businesses: string[];
-  problems: string[];
+export interface BriefPack {
+  id: string;
+  fieldId: FieldId;
+  businessName: string;
+  category: string;
+  cityContext: string;
+  summary: string;
+  targetUser: string;
+  coreProblem: string;
+  scopeLimit: string[];
+  sampleData: {
+    headline: string;
+    subheadline: string;
+    items: string[];
+    ctaLabel: string;
+  };
+  selfCheck: string[];
 }
 
 export interface SprintDay {
+  fieldId: FieldId;
   day: number;
   short: string;
   title: string;
-  task: string;
+  durationMin: number;
+  goal: string;
+  steps: string[];
+  output: string;
+  commonMistake: string;
   hint: string;
   tenMin: string;
+  doneCriteria: string[];
 }
 
 export interface VerseEntry {
@@ -69,7 +90,9 @@ export interface StoryItem {
 export interface BoundaryTemplate {
   id: string;
   label: string;
-  text: string;
+  situation: string;
+  whenToUse: string;
+  tones: Record<BoundaryTone, string>;
 }
 
 export interface JejakState {

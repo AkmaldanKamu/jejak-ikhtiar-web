@@ -9,12 +9,12 @@ import { CaseStudyDraft } from "@/features/studio/CaseStudyDraft";
 import { DataControls } from "@/features/studio/DataControls";
 import { useJejakStore } from "@/hooks/useJejakStore";
 import { isSafeHttpsUrl } from "@/lib/validators";
-import type { BriefBank, FieldOption, SprintDay } from "@/types/jejak";
-import { Check, Lightbulb, RefreshCw } from "lucide-react";
+import type { BriefPack, FieldOption, SprintDay } from "@/types/jejak";
+import { Check, Clock, Lightbulb, RefreshCw } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
-const briefs = briefsJson as BriefBank;
+const briefs = briefsJson as BriefPack[];
 const fields = fieldsJson as FieldOption[];
 const sprintDays = sprintDaysJson as SprintDay[];
 
@@ -40,9 +40,7 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
   const activeField = fields.find((f) => f.id === state.fieldId) ?? fields[0];
   const dayInfo = sprintDays[state.currentDay - 1] ?? sprintDays[0];
   const isDone = state.completedDays.includes(dayInfo.day);
-
-  const briefBusiness = briefs.businesses[state.briefIndex.business] ?? briefs.businesses[0];
-  const briefProblem = briefs.problems[state.briefIndex.problem] ?? briefs.problems[0];
+  const activeBrief = briefs[state.briefIndex.business] ?? briefs[0];
 
   const displayUrl =
     urlDraft && urlDraft.base === state.projectUrl ? urlDraft.value : state.projectUrl;
@@ -76,7 +74,7 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
 
   async function handleCopyPeerPrompt() {
     const linkText = state.projectUrl || "[tempel tautan]";
-    const message = `Halo, boleh minta 2 menit untuk lihat proyek simulasi pertamaku di ${linkText}? Cukup kasih 1 hal yang sudah jelas dan 1 hal yang perlu diperbaiki. Makasih ya.`;
+    const message = `Halo, boleh minta 2 menit untuk lihat proyek simulasi pertamaku (${activeBrief.businessName}) di ${linkText}? Cukup kasih 1 hal yang sudah jelas dan 1 hal yang perlu diperbaiki. Makasih ya.`;
     try {
       await navigator.clipboard.writeText(message);
       setUrlMsg({ text: "Template pesan disalin.", isError: false });
@@ -159,23 +157,59 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
               </span>
             </div>
 
-            <div key={dayInfo.day} className="motion-safe:animate-fade-in">
-              <h3 className="mb-2 text-[1.14rem] font-bold text-base-content">
-                {dayInfo.short}: {dayInfo.title}
-              </h3>
-              <p className="mb-3 text-[0.96rem] text-base-content">{dayInfo.task}</p>
+            <div key={dayInfo.day} className="space-y-4 motion-safe:animate-fade-in">
+              <div>
+                <div className="mb-1.5 flex flex-wrap items-center gap-2.5">
+                  <h3 className="text-[1.16rem] font-bold text-base-content">
+                    {dayInfo.short}: {dayInfo.title}
+                  </h3>
+                  <span className="badge badge-outline badge-sm gap-1 border-base-300 font-semibold text-ink-muted">
+                    <Clock className="h-3 w-3" strokeWidth={2} />
+                    ~{dayInfo.durationMin} menit
+                  </span>
+                </div>
+                <p className="text-[0.96rem] text-base-content">{dayInfo.goal}</p>
+              </div>
 
               {dayInfo.day <= 6 && (
                 <BriefCard
                   fieldLabel={activeField.label}
-                  business={briefBusiness}
-                  problem={briefProblem}
+                  brief={activeBrief}
                   deliverable={activeField.deliverable}
                 />
               )}
 
+              <div className="rounded-lg border border-base-300 bg-base-100 p-4 text-[0.93rem]">
+                <strong className="mb-2 block text-base-content">Langkah hari ini:</strong>
+                <ol className="list-decimal space-y-1.5 pl-5 text-base-content/90">
+                  {dayInfo.steps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 text-[0.9rem] md:grid-cols-2">
+                <div className="rounded-lg bg-secondary/70 p-3.5 text-base-content">
+                  <strong className="mb-1 block text-xs tracking-wide uppercase text-primary">
+                    Hasil nyata hari ini
+                  </strong>
+                  {dayInfo.output}
+                </div>
+                <div className="rounded-lg bg-warning/70 p-3.5 text-base-content">
+                  <strong className="mb-1 block text-xs tracking-wide uppercase text-amber-text">
+                    Kesalahan yang perlu dihindari
+                  </strong>
+                  {dayInfo.commonMistake}
+                </div>
+              </div>
+
+              <div className="text-[0.9rem] text-ink-muted">
+                <strong className="text-base-content">Tanda selesai: </strong>
+                {dayInfo.doneCriteria.join(" • ")}
+              </div>
+
               {dayInfo.day === 6 && (
-                <div className="my-4 space-y-4">
+                <div className="my-4 space-y-4 border-t border-base-300 pt-4">
                   <ul className="m-0 list-none divide-y divide-base-300/70 p-0">
                     {DAY6_CHECKLIST.map((label, idx) => {
                       const checkIdx = idx as 0 | 1 | 2;
@@ -197,6 +231,17 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
                       );
                     })}
                   </ul>
+
+                  <div className="rounded-lg border border-base-300 bg-base-200/60 p-3.5 text-[0.88rem] text-base-content/90">
+                    <strong className="mb-1 block text-base-content">
+                      Cek khusus brief {activeBrief.businessName}:
+                    </strong>
+                    <ul className="list-disc space-y-1 pl-5">
+                      {activeBrief.selfCheck.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
 
                   <fieldset className="fieldset">
                     <legend className="fieldset-legend text-[0.93rem] font-semibold text-base-content">
@@ -236,14 +281,12 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
               {dayInfo.day === 7 && (
                 <CaseStudyDraft
                   fieldLabel={activeField.label}
-                  business={briefBusiness}
-                  problem={briefProblem}
-                  deliverable={activeField.deliverable}
+                  brief={activeBrief}
                 />
               )}
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <Button
                 variant={isDone ? "secondary" : "primary"}
                 onClick={() => {

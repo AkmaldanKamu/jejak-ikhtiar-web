@@ -3,10 +3,10 @@
 import briefsJson from "@/data/briefs.json";
 import { MAX_IMPACT_CHARS, MAX_IMPACT_ITEMS, MAX_REFLECTION_CHARS, STORAGE_KEY } from "@/lib/constants";
 import { clearLocalState, createDefaultState, loadState, saveState } from "@/lib/storage";
-import type { AgeBucket, BriefBank, FieldId, IssueBucket, JejakState } from "@/types/jejak";
+import type { AgeBucket, BriefPack, FieldId, IssueBucket, JejakState } from "@/types/jejak";
 import { useSyncExternalStore } from "react";
 
-const briefs = briefsJson as BriefBank;
+const briefs = briefsJson as BriefPack[];
 
 export interface StoreSnapshot {
   state: JejakState;
@@ -107,19 +107,17 @@ export const jejakActions = {
 
   rerollBrief(): void {
     commitState((prev) => {
-      const bCount = briefs.businesses.length;
-      const pCount = briefs.problems.length;
-      if (bCount <= 1 && pCount <= 1) return prev;
+      const count = briefs.length;
+      if (count <= 1) return prev;
 
-      let nextB = Math.floor(Math.random() * bCount);
-      const nextP = Math.floor(Math.random() * pCount);
-      if (nextB === prev.briefIndex.business && nextP === prev.briefIndex.problem) {
-        nextB = (nextB + 1) % bCount;
+      let nextB = Math.floor(Math.random() * count);
+      if (nextB === prev.briefIndex.business) {
+        nextB = (nextB + 1) % count;
       }
 
       return {
         ...prev,
-        briefIndex: { business: nextB, problem: nextP },
+        briefIndex: { business: nextB, problem: 0 },
       };
     });
   },
