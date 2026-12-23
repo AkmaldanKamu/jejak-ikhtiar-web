@@ -9,18 +9,13 @@ import {
   generateFollowUpEmail,
   generateLinkedInPost,
   generateReadmeMarkdown,
+  getFieldTemplateMeta,
 } from "@/lib/templates";
 import type { BriefPack } from "@/types/jejak";
 import { Copy } from "lucide-react";
 import { useState } from "react";
 
-type DraftTab = "readme" | "linkedin" | "email";
-
-const DRAFT_TABS: { id: DraftTab; label: string; copyLabel: string }[] = [
-  { id: "readme", label: "README.md", copyLabel: "Salin README.md" },
-  { id: "linkedin", label: "LinkedIn", copyLabel: "Salin draf LinkedIn" },
-  { id: "email", label: "Email follow-up", copyLabel: "Salin draf email" },
-];
+type DraftTab = "doc" | "linkedin" | "email";
 
 export interface CaseStudyDraftProps {
   fieldLabel: string;
@@ -29,11 +24,19 @@ export interface CaseStudyDraftProps {
 
 export function CaseStudyDraft({ fieldLabel, brief }: CaseStudyDraftProps) {
   const { state, actions } = useJejakStore();
-  const [tab, setTab] = useState<DraftTab>("readme");
+  const [tab, setTab] = useState<DraftTab>("doc");
   const [repoUrl, setRepoUrl] = useState("");
   const [userName, setUserName] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
   const [mailStatus, setMailStatus] = useState("");
+
+  const meta = getFieldTemplateMeta(brief.fieldId);
+
+  const draftTabs: { id: DraftTab; label: string; copyLabel: string }[] = [
+    { id: "doc", label: meta.docTitle, copyLabel: `Salin ${meta.docTitle}` },
+    { id: "linkedin", label: "LinkedIn", copyLabel: "Salin draf LinkedIn" },
+    { id: "email", label: "Email follow-up", copyLabel: "Salin draf email" },
+  ];
 
   const templateInput = {
     brief,
@@ -44,13 +47,13 @@ export function CaseStudyDraft({ fieldLabel, brief }: CaseStudyDraftProps) {
   };
 
   const draftText =
-    tab === "readme"
+    tab === "doc"
       ? generateReadmeMarkdown(templateInput)
       : tab === "linkedin"
         ? generateLinkedInPost(templateInput)
         : generateFollowUpEmail(templateInput);
 
-  const activeTabMeta = DRAFT_TABS.find((t) => t.id === tab) ?? DRAFT_TABS[0];
+  const activeTabMeta = draftTabs.find((t) => t.id === tab) ?? draftTabs[0];
 
   async function handleCopy() {
     try {
@@ -86,7 +89,7 @@ export function CaseStudyDraft({ fieldLabel, brief }: CaseStudyDraftProps) {
           aria-label="Pilih format studi kasus"
           className="tabs tabs-box bg-base-200 p-1"
         >
-          {DRAFT_TABS.map((item) => (
+          {draftTabs.map((item) => (
             <button
               key={item.id}
               type="button"
@@ -108,16 +111,16 @@ export function CaseStudyDraft({ fieldLabel, brief }: CaseStudyDraftProps) {
         </div>
       </div>
 
-      {tab === "readme" && (
+      {tab === "doc" && (
         <fieldset className="fieldset">
           <legend className="fieldset-legend text-[0.86rem] font-semibold text-base-content">
-            Tautan repositori GitHub (opsional, untuk README)
+            Tautan {meta.link2Label} (opsional)
           </legend>
           <input
             type="url"
             value={repoUrl}
             onChange={(event) => setRepoUrl(event.target.value)}
-            placeholder="https://github.com/namamu/nama-repo"
+            placeholder={meta.link2Placeholder}
             className="input input-sm w-full border-[#cfc9bc] bg-base-100 text-[0.92rem] focus:border-primary focus:outline-primary/20"
           />
         </fieldset>
@@ -169,7 +172,7 @@ export function CaseStudyDraft({ fieldLabel, brief }: CaseStudyDraftProps) {
           value={state.reflection}
           maxLength={MAX_REFLECTION_CHARS}
           onChange={(event) => actions.setReflection(event.target.value)}
-          placeholder="Tulis jujur: di bagian mana kamu paling lambat atau ragu? (otomatis masuk ke draf README & LinkedIn)"
+          placeholder="Tulis jujur: di bagian mana kamu paling lambat atau ragu? (otomatis masuk ke draf studi kasus & LinkedIn)"
         />
         <p className="label whitespace-normal text-[0.83rem] text-ink-muted">
           Catatan ini tersimpan di perangkatmu. Jika ingin membagikannya ke pengelola sebagai masukan, gunakan tombol email di bawah.

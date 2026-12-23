@@ -12,6 +12,7 @@ import type { FieldId, FieldOption } from "@/types/jejak";
 import {
   ArrowRight,
   ChartColumn,
+  ClipboardList,
   CodeXml,
   Palette,
   PenLine,
@@ -27,6 +28,7 @@ const FIELD_ICONS: Record<FieldId, IconComponent> = {
   uiux: Palette,
   data: ChartColumn,
   copywriting: PenLine,
+  admin: ClipboardList,
 };
 
 export function StudioPageClient() {
@@ -65,10 +67,10 @@ export function StudioPageClient() {
               Studio 7 Hari · Tanpa akun
             </p>
             <h1 className="mb-3 font-display text-[clamp(2rem,4vw,3rem)] leading-[1.08] font-semibold tracking-tight text-base-content">
-              Satu proyek simulasi
+              Satu bukti karya simulasi
             </h1>
             <p className="max-w-[50ch] text-[0.98rem] leading-relaxed text-ink-muted">
-              Bangun satu bukti karya terarah dalam 7 langkah kecil. Progres tersimpan di perangkatmu dan tidak di-reset kalau sempat bolong.
+              Untuk pencari kerja, lulusan baru, maupun peralih karier dari berbagai bidang—bukan hanya pemrograman. Progres tersimpan di perangkatmu dan tidak di-reset kalau sempat bolong.
             </p>
           </div>
 

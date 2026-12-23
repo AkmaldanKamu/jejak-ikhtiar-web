@@ -35,7 +35,7 @@
   {
     "id": "lembur-mendadak",
     "label": "Diminta lembur dadakan",
-    "situation": "Menjelang jam pulang tiba-tiba diminta menyelesaikan dokumen/fitur hari itu juga.",
+    "situation": "Menjelang jam pulang tiba-tiba diminta menyelesaikan dokumen atau laporan hari itu juga.",
     "whenToUse": "Ketika kamu memang punya komitmen lain di malam hari atau sudah kelelahan setelah kerja seharian.",
     "tones": {
       "halus": "Mohon maaf, sore ini saya ada agenda yang tidak bisa digeser setelah jam pulang. Bagian mana yang paling darurat agar bisa saya bereskan versi ringkasnya dalam [30 menit] sebelum selesai, lalu sisanya dilanjutkan besok pagi?",
@@ -52,6 +52,61 @@
       "halus": "Halo, izin mengingatkan kembali terkait pembayaran/reimburse [nama pekerjaan/periode] sebesar [nominal] yang sebelumnya dijadwalkan tanggal [tanggal]. Apakah ada kendala atau dokumen tambahan yang masih perlu saya lengkapi?",
       "tegas": "Saya menindaklanjuti tagihan/hak pembayaran [nama pekerjaan/periode] yang sudah melewati tenggat tanggal [tanggal]. Mohon kepastian tanggal pencairannya hari ini agar saya bisa menyesuaikan jadwal berikutnya.",
       "formal": "Dengan hormat, melalui pesan ini saya bermaksud menindaklanjuti pembayaran [nomor invoice/periode] dengan jatuh tempo [tanggal]. Mohon informasi terkait status proses dan estimasi tanggal penyelesaian."
+    }
+  },
+  {
+    "id": "grup-nonstop",
+    "label": "Grup kerja saat cuti",
+    "situation": "Pesan di grup kerja terus menumpuk dan namamu ditandai berulang kali ketika sedang cuti resmi.",
+    "whenToUse": "Sebelum atau di awal masa cuti agar batas komunikasi jelas tanpa memutus koordinasi tim.",
+    "tones": {
+      "halus": "Halo teman-teman, izin mengingatkan kalau hari ini sampai [tanggal] saya sedang cuti sehingga jarang membuka grup. Untuk urusan mendesak terkait [topik], silakan langsung hubungi [nama PIC pengganti] dulu ya. Terima kasih!",
+      "tegas": "Saya sedang cuti resmi hingga [tanggal] dan tidak memantau grup kerja. Seluruh permintaan atau pertanyaan selama periode tersebut harap dialihkan ke [nama PIC] dan akan saya tinjau setelah masuk kembali.",
+      "formal": "Sebagai informasi, saya sedang menjalankan cuti pada [tanggal mulai] s.d. [tanggal selesai]. Selama periode tersebut, koordinasi sementara dialihkan kepada [nama PIC] agar alur kerja tetap berjalan lancar."
+    }
+  },
+  {
+    "id": "tawaran-shift",
+    "label": "Tukar shift dadakan",
+    "situation": "Rekan atau koordinator meminta kamu menggantikan shift jaga di hari libur dengan pemberitahuan sangat singkat.",
+    "whenToUse": "Saat kamu bekerja sistem shift (toko, gudang, CS, klinik) dan memang tidak bisa menutup jadwal mendadak.",
+    "tones": {
+      "halus": "Maaf banget, untuk shift [hari/jam] besok saya sudah ada urusan keluarga yang tidak bisa ditinggal. Kalau untuk tukar di hari [alternatif], saya bisa bantu cek jadwalnya.",
+      "tegas": "Saya tidak bisa mengambil shift pengganti [hari/jam] karena jadwal libur sudah terisi agenda pribadi. Mohon tawarkan ke rekan lain atau sesuaikan jadwal di hari berikutnya.",
+      "formal": "Mohon maaf, saya belum dapat menggantikan jadwal shift pada [hari/tanggal] pukul [jam] karena komitmen pribadi di luar jam kerja. Jika diperlukan bantuan pada hari [alternatif], saya siap menyesuaikan."
+    }
+  },
+  {
+    "id": "gaji-kontrak",
+    "label": "Kejelasan kontrak & gaji",
+    "situation": "Masa kerja sudah dimulai atau diperpanjang, tetapi rincian tugas, jam kerja, atau dokumen kontrak belum diberikan secara tertulis.",
+    "whenToUse": "Setelah melewati tanggal janji pemberian kontrak atau saat mulai ada perbedaan pemahaman soal gaji/hak.",
+    "tones": {
+      "halus": "Halo Mas/Mbak, izin menanyakan kelanjutan dokumen kontrak kerja/kesepakatan tertulis untuk posisi [nama posisi] ya. Supaya saya lebih tenang dan jelas soal rincian hak serta target kerjanya.",
+      "tegas": "Saya memerlukan salinan tertulis kontrak kerja dan rincian komponen gaji sebelum melanjutkan periode [perpanjangan/tugas baru]. Mohon diinformasikan kapan dokumen tersebut bisa saya tanda tangani.",
+      "formal": "Melalui pesan ini saya bermaksud menindaklanjuti dokumen perjanjian kerja tertulis beserta rincian kompensasi untuk posisi [nama posisi]. Mohon arahan terkait jadwal penyerahan dokumen agar administrasi dapat terdokumentasi dengan baik."
+    }
+  },
+  {
+    "id": "akses-pribadi",
+    "label": "Diminta pakai akun pribadi",
+    "situation": "Diminta memakai nomor WhatsApp pribadi, email pribadi, atau rekening pribadi untuk transaksi maupun layanan pelanggan kantor.",
+    "whenToUse": "Saat batas antara privasi pribadi dan operasional kantor mulai kabur atau berisiko hukum/keuangan.",
+    "tones": {
+      "halus": "Boleh saya usul supaya komunikasi/transaksi [nama kebutuhan] memakai akun dan rekening resmi usaha saja? Selain lebih rapi buat riwayat tim, nanti kalau ada pergantian PIC juga lebih aman.",
+      "tegas": "Saya tidak dapat menggunakan nomor, akun, atau rekening pribadi untuk keperluan operasional maupun transaksi pelanggan. Mohon disediakan akses resmi perusahaan agar pertanggungjawabannya jelas.",
+      "formal": "Untuk menjaga keamanan data, privasi, dan kerapian pencatatan operasional, saya menyarankan seluruh aktivitas [komunikasi/transaksi] dilakukan melalui akun atau rekening resmi perusahaan."
+    }
+  },
+  {
+    "id": "scope-creep-freelance",
+    "label": "Tambahan di luar sepakat",
+    "situation": "Klien proyek lepas meminta revisi besar atau item tambahan yang tidak tercantum dalam kesepakatan harga awal.",
+    "whenToUse": "Saat ingin tetap melayani permintaan klien secara profesional sambil menetapkan batas biaya atau jadwal.",
+    "tones": {
+      "halus": "Bisa banget ditambahkan, Kak! Karena [item tambahan] belum masuk daftar awal yang kita sepakati, mau saya kirimkan estimasi biaya dan waktu tambahannya dulu atau kita bereskan paket awal ini dulu sampai tuntas?",
+      "tegas": "Permintaan [item tambahan] berada di luar ruang lingkup kesepakatan awal. Saya bisa mengerjakannya sebagai tambahan dengan biaya [nominal] dan tambahan waktu [durasi] setelah ada konfirmasi.",
+      "formal": "Terima kasih atas tambahan kebutuhannya. Merujuk pada ruang lingkup awal yang telah disepakati, [item tambahan] termasuk pekerjaan tambahan dengan penyesuaian biaya sebesar [nominal] dan jadwal penyelesaian [tanggal]. Mohon konfirmasinya sebelum pengerjaan dimulai."
     }
   }
 ]

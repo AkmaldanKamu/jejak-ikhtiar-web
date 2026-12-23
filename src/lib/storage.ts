@@ -97,8 +97,10 @@ export function validateAndNormalizeState(input: unknown): JejakState {
   }
 
   if (isRecord(input.briefIndex)) {
+    const fieldBriefs = briefs.filter((item) => item.fieldId === base.fieldId);
+    const maxLen = fieldBriefs.length > 0 ? fieldBriefs.length : briefs.length;
     const b = Number(input.briefIndex.business);
-    if (Number.isInteger(b) && b >= 0 && b < briefs.length) {
+    if (Number.isInteger(b) && b >= 0 && b < maxLen) {
       base.briefIndex.business = b;
     }
     base.briefIndex.problem = 0;

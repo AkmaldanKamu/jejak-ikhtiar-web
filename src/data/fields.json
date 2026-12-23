@@ -1,30 +1,37 @@
 [
   {
     "id": "frontend",
-    "label": "Frontend",
+    "label": "Frontend & Web",
     "enabled": true,
     "firstWin": "Buat 1 repositori kosong di GitHub dan tulis 2 kalimat target proyek simulasi di file README.",
     "deliverable": "Landing page responsif + README penjelasan masalah dan keputusan teknis."
   },
   {
     "id": "uiux",
-    "label": "UI/UX (Segera)",
-    "enabled": false,
-    "firstWin": "Tulis 3 masalah pengguna utama dari brief dan sketsa alur di kertas.",
-    "deliverable": "1 wireframe alur utama + catatan alasan desain."
+    "label": "UI/UX & Desain",
+    "enabled": true,
+    "firstWin": "Tulis 3 kebingungan utama pengguna dari brief dan gambar sketsa kasar 3 layar di kertas.",
+    "deliverable": "Sketsa/wireframe alur utama + catatan alasan keputusan desain."
   },
   {
     "id": "data",
-    "label": "Data (Segera)",
-    "enabled": false,
-    "firstWin": "Siapkan tabel contoh 10 baris dan tulis 3 pertanyaan bisnis.",
-    "deliverable": "Ringkasan temuan 1 halaman + 2 grafik sederhana."
+    "label": "Data & Spreadsheet",
+    "enabled": true,
+    "firstWin": "Siapkan tabel contoh 10 baris di Google Sheets/Excel dan tulis 3 pertanyaan bisnis sederhana.",
+    "deliverable": "Ringkasan temuan 1 halaman + 2 grafik atau tabel rekap yang mudah dibaca."
   },
   {
     "id": "copywriting",
-    "label": "Copywriting (Segera)",
-    "enabled": false,
-    "firstWin": "Tulis 3 opsi headline berbeda untuk halaman utama usaha di brief simulasi.",
-    "deliverable": "1 paket naskah halaman produk + penjelasan sudut pandang."
+    "label": "Copywriting & Konten",
+    "enabled": true,
+    "firstWin": "Tulis 3 opsi kalimat pembuka (headline) berbeda untuk halaman produk atau promosi usaha di brief.",
+    "deliverable": "1 paket naskah halaman produk/promosi + alasan sudut pandang bahasa."
+  },
+  {
+    "id": "admin",
+    "label": "Admin & Operasional",
+    "enabled": true,
+    "firstWin": "Buat 1 daftar kolom pencatatan harian dan tulis 3 aturan singkat supaya data tidak salah input.",
+    "deliverable": "Template rekap operasional rapi + panduan singkat SOP 1 halaman."
   }
 ]

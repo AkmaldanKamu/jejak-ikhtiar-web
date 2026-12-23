@@ -1,4 +1,4 @@
-export type FieldId = "frontend" | "uiux" | "data" | "copywriting";
+export type FieldId = "frontend" | "uiux" | "data" | "copywriting" | "admin";
 export type VerseKey = "anjam" | "insyirah56" | "insyirah78";
 export type CrisisLevel = "none" | "soft" | "severe";
 export type StoryLabel = "contoh" | "arsip_publik" | "anonim_berizin";

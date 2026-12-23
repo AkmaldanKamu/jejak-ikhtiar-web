@@ -152,5 +152,593 @@
       "README menjelaskan tujuan, fitur, cara menjalankan lokal, dan status Proyek Simulasi.",
       "Kamu bisa menjelaskan dalam 30 detik keputusan utama yang kamu buat di proyek ini."
     ]
+  },
+  {
+    "fieldId": "uiux",
+    "day": 1,
+    "short": "Hari 1",
+    "title": "Bedah masalah & alur pengguna",
+    "durationMin": 25,
+    "goal": "Pahami siapa yang memakai halaman ini dan petakan urutan langkah paling singkat menuju tujuan utamanya.",
+    "steps": [
+      "Baca brief simulasi terpilih, lalu tulis 3 hal yang paling membuat pengguna bingung saat ini.",
+      "Tulis satu tujuan utama (contoh: pengguna selesai menjadwalkan jemput laundry).",
+      "Gambar kotak alur sederhana di kertas atau dokumen: Layar 1 (Masuk/Pilih) -> Layar 2 (Isi Detail) -> Layar 3 (Konfirmasi/Status)."
+    ],
+    "output": "1 lembar catatan masalah + diagram alur 3 langkah (boleh foto kertas yang rapi).",
+    "commonMistake": "Langsung membuka aplikasi desain dan sibuk memilih warna sebelum alur utamanya masuk akal.",
+    "hint": "Tanya ke dirimu sendiri: kalau saya buru-buru pakai HP satu tangan, tombol mana yang saya cari duluan?",
+    "tenMin": "Tulis 3 kebingungan utama dan 3 kotak urutan layar di buku catatan, lalu foto.",
+    "doneCriteria": [
+      "Ada 1 tujuan utama yang jelas.",
+      "Alur maksimal 3 layar inti sudah tergambar."
+    ]
+  },
+  {
+    "fieldId": "uiux",
+    "day": 2,
+    "short": "Hari 2",
+    "title": "Sketsa kasar 3 layar di kertas",
+    "durationMin": 30,
+    "goal": "Tuangkan ide tata letak secepat mungkin di kertas agar tidak takut mengubah susunan elemen.",
+    "steps": [
+      "Gambar 3 kotak persegi panjang seukuran layar HP di kertas kosong.",
+      "Masukkan isi teks asli dari contoh data brief ke dalam sketsa (hindari lorem ipsum).",
+      "Beri nomor kecil (1, 2, 3) pada urutan elemen yang seharusnya dibaca pengguna dari atas ke bawah."
+    ],
+    "output": "3 sketsa layar HP hitam-putih di kertas dengan isi teks asli dari brief.",
+    "commonMistake": "Menggambar terlalu kecil atau terlalu detail sampai habis waktu untuk merapikan garis.",
+    "hint": "Buat versi paling jelek dulu—tujuan kertas adalah mengetes apakah semua info penting muat tanpa sesak.",
+    "tenMin": "Sketsa 1 layar utama saja (judul, daftar harga/pilihan, 1 tombol utama).",
+    "doneCriteria": [
+      "Tiga layar sudah memiliki susunan judul, isi, dan tombol utama.",
+      "Tidak ada teks lorem ipsum."
+    ]
+  },
+  {
+    "fieldId": "uiux",
+    "day": 3,
+    "short": "Hari 3",
+    "title": "Ubah sketsa ke wireframe rapi",
+    "durationMin": 35,
+    "goal": "Buat versi digital abu-abu/putih (low-fidelity wireframe) memakai Figma gratis, Canva, atau gambar rapi.",
+    "steps": [
+      "Buat 3 frame ukuran layar HP (sekitar 390 x 844 px atau rasio vertikal sejenis).",
+      "Susun elemen mengikuti sketsa Hari 2 hanya dengan warna hitam, putih, dan abu-abu terlebih dahulu.",
+      "Pastikan setiap layar punya satu aksi utama (tombol paling menonjol) dan jalan kembali yang jelas."
+    ],
+    "output": "3 layar wireframe digital yang rapi dan urut dari kiri ke kanan.",
+    "commonMistake": "Sudah memasukkan banyak warna dan gambar dekorasi sehingga sulit melihat apakah tata letaknya rapi.",
+    "hint": "Jika tidak terbiasa dengan Figma, Canva atau Google Slides ukuran vertikal tetap sah sebagai wireframe pemula.",
+    "tenMin": "Rapikan 1 layar pertama dalam versi kotak abu-abu, judul, daftar, dan tombol.",
+    "doneCriteria": [
+      "Tiga layar sudah tersusun sejajar.",
+      "Jarak antarelemen konsisten dan teks terbaca jelas."
+    ]
+  },
+  {
+    "fieldId": "uiux",
+    "day": 4,
+    "short": "Hari 4",
+    "title": "Rapikan hirarki teks, jarak & tombol",
+    "durationMin": 25,
+    "goal": "Buat informasi paling penting langsung tertangkap mata dalam 3 detik pertama.",
+    "steps": [
+      "Bedakan jelas ukuran judul utama, subjudul, isi biasa, dan keterangan kecil.",
+      "Tambahkan 1 warna aksen utama hanya untuk tombol penting dan penanda status aktif.",
+      "Periksa apakah ukuran teks nyaman dibaca di layar HP dan tombol cukup besar untuk ditekan jempol."
+    ],
+    "output": "3 layar dengan hirarki huruf, ruang kosong, dan 1 warna aksen yang terarah.",
+    "commonMistake": "Menebalkan semua kalimat atau memakai lebih dari 3 warna mencolok sehingga mata pengguna bingung.",
+    "hint": "Tutup setengah mata dan lihat layarmu: bagian mana yang paling dulu muncul? Itulah yang seharusnya jadi fokus.",
+    "tenMin": "Perbesar jarak antarbagian yang terasa menumpuk dan pilih 1 warna untuk tombol utama.",
+    "doneCriteria": [
+      "Judul, harga/info penting, dan tombol utama langsung menonjol.",
+      "Warna teks dan latar punya kontras yang mudah dibaca."
+    ]
+  },
+  {
+    "fieldId": "uiux",
+    "day": 5,
+    "short": "Hari 5",
+    "title": "Tambahkan kondisi penting",
+    "durationMin": 25,
+    "goal": "Tunjukkan cara berpikirmu melampaui layar ideal dengan memikirkan saat pengguna salah isi atau belum yakin.",
+    "steps": [
+      "Pilih 1 layar yang paling rawan membingungkan (biasanya form atau jadwal).",
+      "Tambahkan catatan singkat atau mini-layar untuk kondisi error (contoh: alamat belum diisi / jam penuh).",
+      "Tambahkan layar/pesan konfirmasi tenang setelah tombol utama ditekan."
+    ],
+    "output": "Minimal 1 contoh pesan error yang ramah dan 1 tampilan konfirmasi jelas.",
+    "commonMistake": "Hanya menampilkan pesan kasar seperti Error! tanpa memberi tahu apa yang harus dilakukan pengguna.",
+    "hint": "Tulis pesan seperti staf ramah yang sedang membantu langsung di kasir.",
+    "tenMin": "Tulis 2 kalimat contoh pesan di samping wireframe: saat input belum lengkap dan saat berhasil.",
+    "doneCriteria": [
+      "Pengguna tahu langkah berikutnya saat ada kesalahan.",
+      "Konfirmasi menampilkan ringkasan yang menenangkan."
+    ]
+  },
+  {
+    "fieldId": "uiux",
+    "day": 6,
+    "short": "Hari 6",
+    "title": "Uji alur & rapikan tautan karya",
+    "durationMin": 20,
+    "goal": "Pastikan hasil desain bisa dibuka orang lain tanpa login dan cek apakah alurnya mudah dipahami.",
+    "steps": [
+      "Ekspor 3 layar menjadi 1 PDF berurutan atau atur tautan Figma/Canva ke mode siapa saja dengan tautan dapat melihat.",
+      "Buka tautan di jendela penyamaran (incognito) atau HP lain untuk memastikan akses tidak terkunci.",
+      "Isi ceklis di bawah halaman dan simpan tautan karya (opsional minta komentar 1 teman)."
+    ],
+    "output": "Tautan PDF/desain aktif tanpa login dan ceklis evaluasi terisi.",
+    "commonMistake": "Mengirim tautan privat yang meminta akses sehingga pewawancara langsung menutup tab.",
+    "hint": "Minta 1 teman melihat 10 detik lalu tanya: menurutmu tombol mana yang harus diklik duluan?",
+    "tenMin": "Ekspor layar ke PNG/PDF, unggah ke Google Drive publik (lihat saja), dan uji di mode incognito.",
+    "doneCriteria": [
+      "Tautan terbuka tanpa login.",
+      "Ada label jelas bahwa ini adalah Proyek Simulasi."
+    ]
+  },
+  {
+    "fieldId": "uiux",
+    "day": 7,
+    "short": "Hari 7",
+    "title": "Tulis studi kasus keputusan desain",
+    "durationMin": 25,
+    "goal": "Kemas alasan di balik layar buatanmu menjadi narasi singkat yang paling dicari perekrut.",
+    "steps": [
+      "Tulis 1 hambatan nyata atau keputusan yang paling mengubah tampilanmu di kotak refleksi di bawah.",
+      "Salin draf Studi Kasus Desain, lalu tempelkan ke dokumen portofolio, deskripsi Figma, atau Notion.",
+      "Simpan atau bagikan draf LinkedIn/email tindak lanjut sesuai kebutuhanmu."
+    ],
+    "output": "1 studi kasus UI/UX singkat berlabel Proyek Simulasi + tautan siap kirim.",
+    "commonMistake": "Hanya memajang gambar layar cantik tanpa menjelaskan masalah apa yang diselesaikan.",
+    "hint": "Cukup pakai pola: Masalah awal -> Perubahan utama yang saya buat -> Hal yang saya pelajari.",
+    "tenMin": "Isi 2 kalimat refleksi di kotak bawah lalu salin draf Studi Kasus Desain.",
+    "doneCriteria": [
+      "Dokumen studi kasus menjelaskan alasan desain, bukan hanya hasil akhir.",
+      "Label Proyek Simulasi tercantum jelas."
+    ]
+  },
+  {
+    "fieldId": "data",
+    "day": 1,
+    "short": "Hari 1",
+    "title": "Pahami pertanyaan bisnis & tabel",
+    "durationMin": 25,
+    "goal": "Pastikan setiap angka yang nanti diolah benar-benar menjawab kebutuhan pemilik usaha.",
+    "steps": [
+      "Salin contoh baris data dari brief ke tab baru bernama Data_Mentah di Google Sheets atau Excel.",
+      "Lengkapi data simulasi menjadi sekitar 15–20 baris agar polanya terlihat masuk akal.",
+      "Tulis 3 pertanyaan sederhana yang ingin dijawab (contoh: kategori mana yang menyumbang laba terbesar?)."
+    ],
+    "output": "1 file spreadsheet berisi tab Data_Mentah (15–20 baris) dan 3 pertanyaan bisnis.",
+    "commonMistake": "Langsung bikin grafik warna-warni tanpa tahu pertanyaan apa yang mau dijawab.",
+    "hint": "Bayangkan kamu pemilik toko yang cuma punya 1 menit untuk membaca laporan sebelum buka toko.",
+    "tenMin": "Salin 8 baris data dari brief ke Google Sheets dan tulis 2 pertanyaan di baris teratas.",
+    "doneCriteria": [
+      "File memiliki minimal 15 baris data simulasi.",
+      "3 pertanyaan bisnis tertulis jelas."
+    ]
+  },
+  {
+    "fieldId": "data",
+    "day": 2,
+    "short": "Hari 2",
+    "title": "Bersihkan data mentah",
+    "durationMin": 30,
+    "goal": "Seragamkan format tanggal, huruf besar/kecil, dan angka agar rumus tidak menghasilkan error.",
+    "steps": [
+      "Duplikat tab Data_Mentah menjadi Data_Bersih (biasakan tidak merusak data asli).",
+      "Seragamkan format tanggal (misal DD/MM/YYYY) dan pastikan kolom angka tidak berisi teks Rp yang diketik manual.",
+      "Periksa baris ganda, spasi berlebih, atau ejaan kategori yang berbeda (misal Minuman vs minuman)."
+    ],
+    "output": "Tab Data_Bersih yang rapi, seragam, dan siap dihitung dengan rumus.",
+    "commonMistake": "Mengetik Rp15.000 sebagai teks biasa sehingga tidak bisa dijumlahkan oleh rumus SUM.",
+    "hint": "Pakai format angka/mata uang bawaan toolbar spreadsheet, bukan mengetik titik atau huruf Rp sendiri.",
+    "tenMin": "Duplikat tab asli dan seragamkan 1 kolom tanggal + 1 kolom harga agar terbaca sebagai angka.",
+    "doneCriteria": [
+      "Tab Data_Mentah masih utuh terpisah dari Data_Bersih.",
+      "Semua kolom angka bisa dijumlahkan normal."
+    ]
+  },
+  {
+    "fieldId": "data",
+    "day": 3,
+    "short": "Hari 3",
+    "title": "Hitung metrik dasar pakai rumus",
+    "durationMin": 35,
+    "goal": "Gunakan rumus sederhana yang tahan perubahan sehingga hasil selalu otomatis terbarui.",
+    "steps": [
+      "Tambahkan kolom turunan yang relevan (contoh: Omzet, Total Modal, Laba Kotor, atau Persen Kehadiran).",
+      "Gunakan rumus dasar seperti =qty*harga, SUM, AVERAGE, atau COUNTIF sesuai kebutuhan brief.",
+      "Tulis catatan kecil tentang arti kolom hasil hitungan agar pembaca awam mudah paham."
+    ],
+    "output": "Kolom perhitungan otomatis tanpa angka ketik manual di baris hasil.",
+    "commonMistake": "Menghitung pakai kalkulator HP lalu mengetik angkanya satu per satu ke dalam sel.",
+    "hint": "Kalau lupa rumus, mulai dari perkalian/penjumlahan sederhana (=D2*F2 atau =SUM(G2:G20)).",
+    "tenMin": "Buat 1 kolom hitungan otomatis (=perkalian atau =persentase) lalu tarik rumusnya ke bawah.",
+    "doneCriteria": [
+      "Minimal 2 rumus berbeda aktif di dalam tabel.",
+      "Tidak ada pesan error (#VALUE!, #REF!, #DIV/0!)."
+    ]
+  },
+  {
+    "fieldId": "data",
+    "day": 4,
+    "short": "Hari 4",
+    "title": "Buat tab ringkasan per kategori",
+    "durationMin": 30,
+    "goal": "Ubah puluhan baris transaksi menjadi satu tabel ringkas yang langsung memperlihatkan pemenang dan masalah.",
+    "steps": [
+      "Buat tab baru bernama Ringkasan.",
+      "Susun tabel rekap per kategori/shift/kelas memakai Pivot Table atau rumus SUMIF / COUNTIF.",
+      "Urutkan dari nilai terbesar ke terkecil dan tambahkan baris Total di bagian bawah."
+    ],
+    "output": "Tab Ringkasan berisi tabel rekap yang bersih dan rapi.",
+    "commonMistake": "Membiarkan tabel rekap tanpa judul satuan atau tidak cocok saat dicek ulang ke total data mentah.",
+    "hint": "Selalu cocokkan jumlah total di tab Ringkasan dengan jumlah total di tab Data_Bersih—angkanya wajib sama.",
+    "tenMin": "Buat tabel kecil 3 baris berisi total per kategori memakai rumus SUMIF sederhana.",
+    "doneCriteria": [
+      "Total di tab Ringkasan sama persis dengan total di Data_Bersih.",
+      "Tabel muat dalam 1 tampilan layar."
+    ]
+  },
+  {
+    "fieldId": "data",
+    "day": 5,
+    "short": "Hari 5",
+    "title": "Buat 2 grafik yang mudah dibaca",
+    "durationMin": 25,
+    "goal": "Pilih grafik yang memperjelas cerita angka, bukan sekadar menghias spreadsheet.",
+    "steps": [
+      "Pilih grafik batang (bar/column) untuk membandingkan kategori/menu/kelas.",
+      "Pilih grafik garis (line) atau batang kedua untuk melihat tren waktu atau perbandingan shift.",
+      "Ganti judul grafik menjadi kalimat kesimpulan singkat (contoh: Kopi Menyumbang 62% Total Penjualan)."
+    ],
+    "output": "2 grafik bersih di tab Ringkasan dengan judul deskriptif dan label jelas.",
+    "commonMistake": "Memakai pie chart dengan terlalu banyak irisan kecil sehingga sulit dibandingkan.",
+    "hint": "Hapus garis bantu atau warna mencolok yang tidak perlu; cukup sorot 1 batang tertinggi.",
+    "tenMin": "Buat 1 grafik batang dari tabel ringkasan dan perbaiki judulnya menjadi kalimat jelas.",
+    "doneCriteria": [
+      "2 grafik bisa dimengerti tanpa perlu membaca tabel mentah.",
+      "Judul grafik tidak dibiarkan Chart 1 atau default."
+    ]
+  },
+  {
+    "fieldId": "data",
+    "day": 6,
+    "short": "Hari 6",
+    "title": "Tulis 3 temuan & cek akurasi",
+    "durationMin": 20,
+    "goal": "Terjemahkan angka menjadi saran praktis yang bisa langsung dilakukan minggu depan.",
+    "steps": [
+      "Di samping grafik pada tab Ringkasan, tulis kotak Temuan Utama (3 poin angka) dan Saran Praktis (2–3 poin).",
+      "Cek ulang semua angka dan pastikan label Data Simulasi tercantum jelas di bagian atas file.",
+      "Bagikan tautan Google Sheets mode lihat saja (atau ekspor PDF 1 halaman) dan uji di mode incognito."
+    ],
+    "output": "Ringkasan 1 halaman lengkap dengan temuan, saran, dan tautan aktif.",
+    "commonMistake": "Berhenti hanya di tabel dan grafik tanpa menulis apa artinya bagi bisnis.",
+    "hint": "Gunakan pola satu kalimat: Karena [angka/fakta], sebaiknya [tindakan konkret].",
+    "tenMin": "Tulis 2 kalimat temuan angka dan pastikan akses tautan dibuka tanpa login.",
+    "doneCriteria": [
+      "Tautan spreadsheet/PDF terbuka tanpa login.",
+      "Ada catatan jelas bahwa data bersifat simulasi."
+    ]
+  },
+  {
+    "fieldId": "data",
+    "day": 7,
+    "short": "Hari 7",
+    "title": "Kemas ringkasan analisis",
+    "durationMin": 25,
+    "goal": "Siapkan narasi singkat agar perekrut atau pemilik usaha langsung melihat ketelitian kerjamu.",
+    "steps": [
+      "Catat 1 tantangan paling terasa saat merapikan data atau menyusun rumus di kotak refleksi.",
+      "Salin draf Ringkasan Analisis di bawah untuk ditaruh di deskripsi portofolio atau tab Sampul spreadsheet.",
+      "Gunakan draf LinkedIn/email tindak lanjut bila ingin melampirkan karya ini ke lamaran."
+    ],
+    "output": "1 studi kasus olah data lengkap siap dilampirkan di CV atau LinkedIn.",
+    "commonMistake": "Mengirim file spreadsheet mentah tanpa pengantar apa yang perlu dilihat pertama kali.",
+    "hint": "Arahkan pembaca langsung: silakan buka tab Ringkasan terlebih dahulu sebelum melihat tab data.",
+    "tenMin": "Tulis 1 kalimat pelajaran di kotak refleksi dan salin draf Ringkasan Analisis.",
+    "doneCriteria": [
+      "Narasi menyebut masalah, langkah pembersihan, dan temuan utama.",
+      "Label Proyek Simulasi terlihat jelas."
+    ]
+  },
+  {
+    "fieldId": "copywriting",
+    "day": 1,
+    "short": "Hari 1",
+    "title": "Kenali pembaca & satu pesan utama",
+    "durationMin": 25,
+    "goal": "Tentukan siapa yang membaca tulisanmu, apa masalah mereka, dan satu aksi yang diharapkan setelah selesai membaca.",
+    "steps": [
+      "Buka Google Docs atau catatan, lalu salin fakta produk/layanan dari brief terpilih.",
+      "Tulis 3 kekhawatiran terbesar calon pembeli sebelum memutuskan menghubungi penjual.",
+      "Tulis 1 kalimat janji utama yang jujur tanpa melebih-lebihkan fakta dari brief."
+    ],
+    "output": "1 lembar ringkasan brief pembaca (siapa, masalah, keberatan, 1 pesan utama).",
+    "commonMistake": "Langsung menulis caption panjang tanpa menentukan siapa sebenarnya yang diajak bicara.",
+    "hint": "Bayangkan kamu sedang menjelaskan layanan ini ke 1 teman dekat yang sedang butuh, bukan ke ribuan orang.",
+    "tenMin": "Tulis 3 pertanyaan yang paling sering muncul di kepala pembeli sebelum berani pesan.",
+    "doneCriteria": [
+      "Ada 1 target pembaca spesifik.",
+      "1 pesan utama dan 1 aksi akhir sudah ditulis jelas."
+    ]
+  },
+  {
+    "fieldId": "copywriting",
+    "day": 2,
+    "short": "Hari 2",
+    "title": "Tulis 5 opsi headline",
+    "durationMin": 25,
+    "goal": "Latih diri mencari sudut pandang berbeda agar kalimat pembuka tidak klise dan langsung kena sasaran.",
+    "steps": [
+      "Tulis minimal 5 opsi kalimat pembuka (headline) memakai sudut pandang berbeda: manfaat, masalah harian, kejelasan harga, penghematan waktu, dan pertanyaan ringan.",
+      "Hindari kata kosong seperti termurah, terbaik, atau berkualitas tanpa bukti.",
+      "Pilih 2 opsi terkuat lalu beri 1 kalimat alasan mengapa keduanya paling pas."
+    ],
+    "output": "5 opsi headline + 2 pilihan terbaik beserta alasan singkat.",
+    "commonMistake": "Berhenti di ide kalimat pertama yang terdengar terlalu umum.",
+    "hint": "Ide terbaik biasanya muncul di percobaan ke-4 atau ke-5 setelah kalimat klise keluar duluan.",
+    "tenMin": "Tulis 3 opsi headline berbeda (1 fokus waktu, 1 fokus harga jelas, 1 fokus rasa tenang).",
+    "doneCriteria": [
+      "Minimal 5 opsi sudah ditulis.",
+      "Pilihan terbaik langsung terbaca tanpa membingungkan."
+    ]
+  },
+  {
+    "fieldId": "copywriting",
+    "day": 3,
+    "short": "Hari 3",
+    "title": "Tulis draf utama tanpa berhenti",
+    "durationMin": 35,
+    "goal": "Selesaikan satu draf utuh dari pembuka sampai ajakan pesan sesuai ruang lingkup brief.",
+    "steps": [
+      "Susun kerangka pendek: Pembuka (headline) -> Masalah -> Solusi & Fakta harga -> Cara pesan (CTA).",
+      "Tulis cepat versi pertama tanpa sibuk mengedit ejaan tiap baris.",
+      "Pastikan setiap paragraf tidak lebih dari 2–3 baris supaya ringan dibaca di layar HP."
+    ],
+    "output": "1 draf lengkap penawaran/halaman/pengumuman sesuai paket brief.",
+    "commonMistake": "Menulis 1 paragraf panjang 10 baris yang membuat pembaca di HP langsung kabur.",
+    "hint": "Gunakan bullet pendek untuk daftar harga, jadwal, dan isi paket.",
+    "tenMin": "Tulis kerangka 4 bagian (headline, 3 poin manfaat, harga/jadwal, kalimat ajakan pesan).",
+    "doneCriteria": [
+      "Semua fakta penting dari brief sudah masuk.",
+      "Tidak ada paragraf yang terlalu padat."
+    ]
+  },
+  {
+    "fieldId": "copywriting",
+    "day": 4,
+    "short": "Hari 4",
+    "title": "Pangkas & baca dengan suara lantang",
+    "durationMin": 25,
+    "goal": "Hapus kata mubazir dan pastikan ritme kalimat terdengar manusiawi, bukan seperti brosur kaku.",
+    "steps": [
+      "Baca draf Hari 3 dengan suara pelan atau lantang; tandai kalimat yang membuatmu kehabisan napas atau terdengar aneh.",
+      "Potong minimal 15–20% kata yang mengulang makna yang sama (misal: agar supaya, sangat amat).",
+      "Cek ulang ejaan, tanda baca, angka harga, dan konsistensi sapaan (kamu/Anda/Kak)."
+    ],
+    "output": "Draf versi bersih yang lebih ringkas, jelas, dan enak didengar.",
+    "commonMistake": "Mencampur sapaan Anda, kamu, dan Kak dalam satu naskah pendek.",
+    "hint": "Tanya tiap kalimat: kalau kalimat ini dihapus, apakah pembaca jadi kehilangan info penting? Jika tidak, hapus.",
+    "tenMin": "Baca sekali dengan suara lantang dan perbaiki 3 kalimat paling kaku.",
+    "doneCriteria": [
+      "Sapaan konsisten dari awal sampai akhir.",
+      "Kalimat mudah dibaca dalam sekali lihat."
+    ]
+  },
+  {
+    "fieldId": "copywriting",
+    "day": 5,
+    "short": "Hari 5",
+    "title": "Lengkapi paket variasi & FAQ",
+    "durationMin": 30,
+    "goal": "Tunjukkan kemampuan menulis lintas format—tidak hanya satu postingan promosi.",
+    "steps": [
+      "Tambahkan format pelengkap sesuai brief (FAQ singkat, slide edukasi, atau 2–3 template balasan WhatsApp).",
+      "Pastikan setiap balasan cepat langsung menjawab pertanyaan lalu menutup dengan 1 pertanyaan lanjutan ringan.",
+      "Rapikan tata letak dokumen dengan judul tebal untuk tiap bagian."
+    ],
+    "output": "Paket naskah utuh (naskah utama + FAQ/balasan chat/variasi CTA).",
+    "commonMistake": "Membuat nada bahasa balasan chat berubah terlalu kaku dibanding postingan promosinya.",
+    "hint": "Posisikan diri sebagai pelanggan yang sedang bertanya: apakah jawaban ini bikin tenang atau malah bikin bingung?",
+    "tenMin": "Tulis 2 template balasan chat singkat untuk pertanyaan harga dan cara pesan.",
+    "doneCriteria": [
+      "Seluruh 3 item ruang lingkup brief sudah ada di dokumen.",
+      "Nada bahasa antarformat tetap selaras."
+    ]
+  },
+  {
+    "fieldId": "copywriting",
+    "day": 6,
+    "short": "Hari 6",
+    "title": "Uji kejelasan & rapikan tautan",
+    "durationMin": 20,
+    "goal": "Pastikan naskah mudah dibaca orang luar dan dokumenmu siap dibagikan tanpa izin akses terkunci.",
+    "steps": [
+      "Atur tautan Google Docs/PDF ke mode siapa saja dengan tautan dapat melihat.",
+      "Tambahkan baris atas bertuliskan Proyek Simulasi — bukan naskah klien berbayar.",
+      "Uji buka tautan di incognito dan isi ceklis evaluasi Hari 6 di bawah."
+    ],
+    "output": "Tautan dokumen final rapi, bebas salah ketik, dan bisa diakses publik.",
+    "commonMistake": "Mengirim naskah yang belum diuji baca di layar HP sehingga potongan barisnya berantakan.",
+    "hint": "Kalau sempat, minta 1 teman membaca 10 detik lalu ceritakan kembali: ini jualan apa dan berapa harganya?",
+    "tenMin": "Cek ulang ejaan angka harga, beri label Proyek Simulasi, dan simpan tautan dokumen.",
+    "doneCriteria": [
+      "Tautan terbuka normal tanpa login.",
+      "Fakta harga dan jadwal tidak ada yang kontradiktif."
+    ]
+  },
+  {
+    "fieldId": "copywriting",
+    "day": 7,
+    "short": "Hari 7",
+    "title": "Kemas paket naskah & alasan bahasa",
+    "durationMin": 25,
+    "goal": "Jelaskan proses berpikirmu dari fakta mentah menjadi pesan yang jernih agar portofoliomu menonjol.",
+    "steps": [
+      "Isi refleksi singkat: kalimat atau bagian mana yang paling sulit dipangkas?",
+      "Salin draf Paket Naskah di bawah sebagai halaman sampul/ringkasan di dokumenmu.",
+      "Gunakan draf LinkedIn atau email tindak lanjut kalau ingin langsung memakainya."
+    ],
+    "output": "1 portofolio naskah simulasi lengkap dengan pengantar sudut pandang bahasa.",
+    "commonMistake": "Menempel teks jadi tanpa menunjukkan masalah awal atau alasan memilih gaya bahasa tersebut.",
+    "hint": "Sertakan perbandingan singkat Sebelum (info datar) vs Sesudah (naskah buatanmu).",
+    "tenMin": "Tulis 1 kalimat alasan gaya bahasamu di kotak refleksi lalu salin draf Paket Naskah.",
+    "doneCriteria": [
+      "Dokumen menjelaskan target pembaca dan alasan keputusan bahasa.",
+      "Label Proyek Simulasi tercantum jelas."
+    ]
+  },
+  {
+    "fieldId": "admin",
+    "day": 1,
+    "short": "Hari 1",
+    "title": "Petakan alur & titik rawan salah",
+    "durationMin": 25,
+    "goal": "Pahami urutan pekerjaan harian dari awal masuk sampai arsip selesai, lalu tandai titik paling sering tercecer.",
+    "steps": [
+      "Baca skenario brief terpilih, lalu tuliskan 4–5 langkah utama alur kerja saat ini.",
+      "Lingkari 2 titik paling rawan masalah (contoh: double-input, status belum jelas, nota hilang).",
+      "Tentukan siapa saja yang nanti memakai dokumen ini (misal: admin shift pagi, shift sore, atau pemilik)."
+    ],
+    "output": "Daftar urutan alur kerja 4–5 langkah + 2 titik risiko utama.",
+    "commonMistake": "Langsung bikin tabel rumit dengan 20 kolom sebelum tahu siapa yang akan mengisinya.",
+    "hint": "Fokus dulu ke alur normal yang paling sering terjadi setiap hari, bukan kasus langka setahun sekali.",
+    "tenMin": "Tulis 4 langkah utama dari masuknya pesanan/dokumen sampai selesai diarsipkan.",
+    "doneCriteria": [
+      "Alur kerja tertulis berurutan.",
+      "Ada 2 titik risiko salah catat yang ingin diselesaikan."
+    ]
+  },
+  {
+    "fieldId": "admin",
+    "day": 2,
+    "short": "Hari 2",
+    "title": "Rancang kolom pencatatan harian",
+    "durationMin": 30,
+    "goal": "Buat struktur tabel yang cukup lengkap untuk melacak status, tapi tetap cepat diisi dalam hitungan detik.",
+    "steps": [
+      "Buka Google Sheets atau Excel baru dan buat header kolom inti (kode unik, tanggal, deskripsi, pihak/kanal, nominal bila perlu, status, PIC, catatan).",
+      "Tentukan pilihan status baku (maksimal 5 status jelas) di tab panduan kecil.",
+      "Bekukan baris judul (Freeze row 1) dan atur lebar kolom agar tidak ada teks terpotong."
+    ],
+    "output": "Template tabel pencatatan dengan header rapi dan daftar kode status baku.",
+    "commonMistake": "Menggabungkan dua jenis informasi (misal nama pelanggan + nomor resi + status) di dalam satu kolom.",
+    "hint": "Aturan emas admin rapi: satu kolom = satu jenis data agar mudah disaring dan dicari.",
+    "tenMin": "Buat 7–8 judul kolom utama dan tulis 4 pilihan status baku di tab kedua.",
+    "doneCriteria": [
+      "Setiap baris bisa memiliki kode unik.",
+      "Kolom tidak ada yang tercampur dua jenis informasi."
+    ]
+  },
+  {
+    "fieldId": "admin",
+    "day": 3,
+    "short": "Hari 3",
+    "title": "Isi simulasi & validasi input",
+    "durationMin": 30,
+    "goal": "Uji template dengan skenario nyata (termasuk batal atau revisi) dan pasang pengaman supaya salah ketik berkurang.",
+    "steps": [
+      "Masukkan seluruh contoh skenario dari brief lalu tambahkan 4–6 baris simulasi sendiri.",
+      "Tambahkan menu dropdown (Data Validation) pada kolom Status atau Kanal agar ejaan selalu seragam.",
+      "Tambahkan warna pembeda lembut (Conditional Formatting) untuk status penting seperti Belum Bayar atau Retur."
+    ],
+    "output": "Template berisi 8–10 baris simulasi dengan dropdown status dan penanda warna.",
+    "commonMistake": "Hanya menguji kasus lancar (selesai/lunas) dan lupa memasukkan kasus batal, tunda, atau retur.",
+    "hint": "Pakai warna lembut supaya mata tidak cepat lelah saat melihat layar seharian.",
+    "tenMin": "Isi 4 contoh data dari brief dan pasang 1 dropdown pada kolom Status.",
+    "doneCriteria": [
+      "Ada kasus normal dan kasus khusus (batal/retur/tunda) di dalam tabel.",
+      "Menu dropdown berfungsi saat memilih status."
+    ]
+  },
+  {
+    "fieldId": "admin",
+    "day": 4,
+    "short": "Hari 4",
+    "title": "Atur nama file & struktur folder",
+    "durationMin": 25,
+    "goal": "Pastikan siapa pun di tim bisa menemukan dokumen atau bukti transaksi dalam waktu singkat.",
+    "steps": [
+      "Tulis format penamaan file standar (contoh: YYYY-MM-DD_JenisDokumen_NamaPihak_Status.pdf).",
+      "Buat bagan struktur folder maksimal 3 tingkat (contoh: 01_Aktif / 02_Arsip_2026 / 03_Template).",
+      "Tambahkan 2 contoh nama file benar dan 2 contoh nama file salah supaya mudah dipahami staf baru."
+    ],
+    "output": "1 lembar panduan struktur folder dan aturan penamaan file.",
+    "commonMistake": "Menamai file dengan kata Final, Final_Revisi, atau Final_Banget tanpa tanggal.",
+    "hint": "Urutan tanggal YYYY-MM-DD di depan membuat komputer otomatis mengurutkan file dari paling lama ke terbaru.",
+    "tenMin": "Tulis 1 rumus nama file baku beserta 2 contoh nyata dan 3 nama folder utama.",
+    "doneCriteria": [
+      "Struktur folder tidak lebih dari 3 tingkat.",
+      "Contoh benar vs salah langsung terlihat jelas."
+    ]
+  },
+  {
+    "fieldId": "admin",
+    "day": 5,
+    "short": "Hari 5",
+    "title": "Tulis SOP 1 halaman",
+    "durationMin": 35,
+    "goal": "Ubah seluruh kebiasaan rapi tadi menjadi panduan tertulis singkat yang bisa diikuti tanpa harus bertanya terus.",
+    "steps": [
+      "Buat dokumen 1 halaman berisi: Tujuan, Siapa yang menjalankan, Alat yang dipakai, dan Langkah 1 sampai 6.",
+      "Gunakan kata kerja langsung di awal tiap langkah (contoh: Periksa bukti transfer, lalu ubah status ke Diproses).",
+      "Tambahkan 1 kotak kecil Batas Wewenang / Eskalasi (kapan admin harus melapor ke atasan)."
+    ],
+    "output": "1 halaman SOP jelas, ringkas, dan siap dicetak atau dibagikan di Google Docs.",
+    "commonMistake": "Menulis SOP sepanjang 5 halaman penuh paragraf yang akhirnya tidak pernah dibaca tim.",
+    "hint": "Uji cepat: kalau staf baru masuk besok pagi, apakah dia bisa mengerjakan tugas pertama hanya dari halaman ini?",
+    "tenMin": "Tulis judul SOP, tujuan 1 kalimat, dan 5 poin langkah berurutan pakai kata kerja langsung.",
+    "doneCriteria": [
+      "SOP muat rapi dalam 1 halaman.",
+      "Ada panduan kapan harus meneruskan masalah ke atasan."
+    ]
+  },
+  {
+    "fieldId": "admin",
+    "day": 6,
+    "short": "Hari 6",
+    "title": "Simulasi & cek tautan publik",
+    "durationMin": 20,
+    "goal": "Pastikan tidak ada data sensitif asli, semua tautan terbuka tanpa login, dan alur mudah diuji orang lain.",
+    "steps": [
+      "Satukan template spreadsheet dan dokumen SOP dalam 1 folder khusus portofolio (mode siapa saja dapat melihat).",
+      "Pastikan tidak ada nama asli, nomor rekening asli, alamat pribadi, atau password kantor di dalamnya.",
+      "Buka tautan folder di mode incognito lalu isi ceklis evaluasi Hari 6 di bawah."
+    ],
+    "output": "1 tautan folder portofolio admin siap dibuka pewawancara tanpa kendala akses.",
+    "commonMistake": "Mengunggah contoh file kerja asli yang masih memuat nomor telepon atau data keuangan kantor.",
+    "hint": "Kalau tidak yakin aman atau tidak, selalu ganti dengan kode fiktif seperti ORD-001 atau P-101.",
+    "tenMin": "Pastikan seluruh data fiktif, aktifkan akses lihat saja, dan uji buka tautan di incognito.",
+    "doneCriteria": [
+      "Tautan folder/dokumen terbuka tanpa login.",
+      "Label Proyek Simulasi tercantum di file utama."
+    ]
+  },
+  {
+    "fieldId": "admin",
+    "day": 7,
+    "short": "Hari 7",
+    "title": "Kemas portofolio admin & SOP",
+    "durationMin": 25,
+    "goal": "Rangkum nilai dari kerapian sistem yang kamu bangun agar menonjol saat melamar posisi admin, CS, atau operasional.",
+    "steps": [
+      "Tulis 1 pelajaran utama atau titik rawan error yang berhasil kamu cegah di kotak refleksi.",
+      "Salin draf Dokumen SOP & Rekap di bawah untuk dijadikan catatan pengantar di dalam folder/CV.",
+      "Manfaatkan draf LinkedIn atau email tindak lanjut untuk memperkenalkan bukti kerjamu."
+    ],
+    "output": "1 paket portofolio admin/operasional lengkap siap dilampirkan di lamaran kerja.",
+    "commonMistake": "Menganggap pekerjaan admin tidak perlu portofolio padahal template rapi + SOP langsung membuktikan ketelitian.",
+    "hint": "Fokuskan penjelasan ke hasil: mencegah double-input, arsip cepat dicari, dan serah terima shift jelas.",
+    "tenMin": "Isi 1 kalimat refleksi lalu salin draf Dokumen SOP & Rekap.",
+    "doneCriteria": [
+      "Pengantar menjelaskan masalah operasional dan solusi template/SOP.",
+      "Label Proyek Simulasi tercantum jelas."
+    ]
   }
 ]

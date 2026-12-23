@@ -122,5 +122,387 @@
       "Estimasi waktu ambil tampil jelas untuk tiap paket.",
       "Tidak ada klaim garansi berlebihan atau data pelanggan palsu."
     ]
+  },
+  {
+    "id": "uiux-laundry-antar",
+    "fieldId": "uiux",
+    "businessName": "Laundry Bersih Kilat",
+    "category": "Jasa Laundry Kiloan",
+    "cityContext": "Yogyakarta · Area kos & perumahan",
+    "summary": "Layanan antar-jemput cucian harian dengan tarif transparan yang saat ini hanya mengandalkan chat WhatsApp manual tanpa panduan paket yang jelas.",
+    "targetUser": "Mahasiswa dan pekerja muda yang ingin menjadwalkan jemput cucian dalam kurang dari 1 menit lewat HP.",
+    "coreProblem": "Pelanggan sering bingung beda tarif reguler vs ekspres, lupa menuliskan alamat lengkap, dan bolak-balik bertanya status cucian sudah selesai atau belum.",
+    "scopeLimit": [
+      "Layar pilih paket cuci & estimasi selesai (reguler, ekspres, satuan).",
+      "Formulir jadwal jemput ringkas dengan rincian biaya transparan.",
+      "Layar status pesanan 3 tahap: Dijemput, Dicuci, Siap Diantar."
+    ],
+    "sampleData": {
+      "headline": "Cucian beres tanpa harus keluar rumah",
+      "subheadline": "Pilih paket sesuai kebutuhan, harga jelas sejak awal, gratis jemput radius 3 km.",
+      "items": [
+        "Reguler 2 hari — Rp7.000/kg (cuci, kering, setrika, lipat rapi)",
+        "Ekspres 24 jam — Rp12.000/kg (cocok untuk kebutuhan mendesak)",
+        "Selimut / Bed cover — Rp25.000/pcs (estimasi 2–3 hari)",
+        "Jam jemput tersedia: 08.00–11.00 dan 16.00–19.00"
+      ],
+      "ctaLabel": "Jadwalkan Jemput"
+    },
+    "selfCheck": [
+      "Harga per kilo dan estimasi selesai langsung terlihat tanpa perlu banyak geser.",
+      "Formulir jemput tidak menanyakan kolom yang tidak perlu (cukup nama, WA, alamat, patokan, paket).",
+      "Alur 3 layar terasa nyaman ditekan dengan satu jempol di layar HP kecil."
+    ]
+  },
+  {
+    "id": "uiux-klinik-gigi",
+    "fieldId": "uiux",
+    "businessName": "Klinik Gigi Senyum Tenang",
+    "category": "Klinik Gigi Lokal",
+    "cityContext": "Bekasi · Kawasan perumahan keluarga",
+    "summary": "Klinik gigi skala kecil dengan 2 dokter praktik yang ingin membuat pengalaman pendaftaran pasien baru terasa jelas, tenang, dan transparan.",
+    "targetUser": "Pasien dewasa atau orang tua yang baru pertama kali periksa dan sering ragu karena takut biaya mendadak.",
+    "coreProblem": "Pasien membatalkan rencana periksa karena tidak ada kisaran biaya di awal dan alur memilih jam dokter lewat chat memakan waktu lama.",
+    "scopeLimit": [
+      "Layar daftar layanan utama beserta kisaran biaya transparan.",
+      "Alur pilih keluhan, dokter, dan jadwal praktik dalam maksimal 3 langkah.",
+      "Layar konfirmasi reservasi lengkap dengan estimasi durasi dan petunjuk lokasi."
+    ],
+    "sampleData": {
+      "headline": "Periksa gigi dengan tenang, jadwal dan kisaran biaya jelas di awal",
+      "subheadline": "Pilih layanan dan waktu praktik yang cocok, tanpa antre panjang di ruang tunggu.",
+      "items": [
+        "Konsultasi & pemeriksaan awal — mulai Rp75.000 (estimasi 20 menit)",
+        "Pembersihan karang gigi (scaling) — mulai Rp250.000 (estimasi 40 menit)",
+        "Tambal gigi sederhana — mulai Rp200.000 (estimasi 45 menit)",
+        "Dokter praktik: drg. Rina (Senin–Rabu) & drg. Bima (Kamis–Sabtu)"
+      ],
+      "ctaLabel": "Pilih Jadwal Periksa"
+    },
+    "selfCheck": [
+      "Kisaran biaya tampil jujur lengkap dengan catatan bahwa harga pasti mengikuti pemeriksaan dokter.",
+      "Tombol konfirmasi membedakan jelas antara langkah memilih dan langkah kirim reservasi.",
+      "Ukuran teks mudah dibaca oleh pengguna usia orang tua (kontras tinggi, tidak terlalu kecil)."
+    ]
+  },
+  {
+    "id": "uiux-bengkel-servis",
+    "fieldId": "uiux",
+    "businessName": "Bengkel Motor Rapi Jaya",
+    "category": "Bengkel & Servis Rutin",
+    "cityContext": "Surabaya · Jalur pekerja komuter",
+    "summary": "Bengkel motor harian yang ramai di akhir pekan dan ingin merapikan sistem pemesanan jam servis serta catatan perawatan ringan pelanggan.",
+    "targetUser": "Pekerja komuter yang memakai motor setiap hari dan hanya punya waktu luang di jam pulang kerja atau Sabtu pagi.",
+    "coreProblem": "Pelanggan sering menunggu berjam-jam tanpa kepastian giliran dan lupa kapan terakhir kali ganti oli atau servis ringan.",
+    "scopeLimit": [
+      "Kartu status antrean servis aktif dengan estimasi jam selesai.",
+      "Form pesan slot jam datang (maksimal 4 pilihan waktu per hari).",
+      "Layar ringkasan riwayat servis terakhir 1 motor beserta pengingat bulan berikutnya."
+    ],
+    "sampleData": {
+      "headline": "Servis motor tanpa menebak-nebak lama antrean",
+      "subheadline": "Ambil jam datang sesuai waktu luangmu, cek status pengerjaan langsung dari HP.",
+      "items": [
+        "Ganti oli rutin — Rp55.000–Rp85.000 (estimasi 20 menit)",
+        "Servis ringan + cek rem — Rp95.000 (estimasi 45 menit)",
+        "Cek CVT / rantai — Rp65.000 (estimasi 40 menit)",
+        "Status terbaru: Unit 04 sedang dikerjakan · Perkiraan selesai 16.30"
+      ],
+      "ctaLabel": "Ambil Jam Servis"
+    },
+    "selfCheck": [
+      "Status antrean langsung terbaca dalam 2 detik (menunggu, dikerjakan, selesai).",
+      "Terdapat keterangan jelas bila slot jam sudah penuh.",
+      "Catatan riwayat servis menampilkan tanggal, kilometer, dan jenis pekerjaan secara ringkas."
+    ]
+  },
+  {
+    "id": "data-warung-sembako",
+    "fieldId": "data",
+    "businessName": "Toko Sembako Makmur",
+    "category": "Ritel Harian / Toko Kelontong",
+    "cityContext": "Bandung · Lingkungan perumahan padat",
+    "summary": "Toko kebutuhan harian yang mencatat penjualan secara manual di buku tulis dan ingin tahu barang mana yang benar-benar memberi keuntungan.",
+    "targetUser": "Pemilik toko yang terbiasa membaca tabel sederhana dan butuh laporan mingguan 1 halaman tanpa istilah teknis rumit.",
+    "coreProblem": "Omzet harian terlihat ramai, tetapi kas sering terasa tipis karena tidak membedakan omzet kotor, modal barang, dan kategori barang paling laku.",
+    "scopeLimit": [
+      "Tabel data bersih 15–20 transaksi simulasi (kolom tanggal, barang, kategori, qty, modal, harga jual).",
+      "Ringkasan omzet, total modal, dan laba kotor per kategori barang.",
+      "2 grafik sederhana: barang paling laris dan tren penjualan harian/mingguan."
+    ],
+    "sampleData": {
+      "headline": "Contoh data penjualan mentah (siap disalin & dirapikan di spreadsheet)",
+      "subheadline": "Sengaja ada sedikit format tidak seragam supaya bisa latihan pembersihan data.",
+      "items": [
+        "01/05/2026 | Beras 5kg | Pokok | 4 | 62000 | 69000",
+        "2026-05-01 | Minyak 1L | Pokok | 8 | 15000 | 17500",
+        "02/05/2026 | Kopi Sachet Renteng | Minuman | 6 | 11500 | 14000",
+        "02/05/2026 | Sabun Cuci Piring | Kebersihan | 5 | 9000 | 12000",
+        "03/05/2026 | Telur 1kg | Pokok | 7 | 26000 | 29000",
+        "04/05/2026 | Mie Instan Dus | Pokok | 2 | 106000 | 116000",
+        "05/05/2026 | Gula Pasir 1kg | Pokok | 6 | 15500 | 18000",
+        "06/05/2026 | Air Mineral Galon | Minuman | 10 | 16000 | 20000"
+      ],
+      "ctaLabel": "Salin ke Google Sheets / Excel"
+    },
+    "selfCheck": [
+      "Semua format tanggal dan angka rupiah sudah seragam tanpa teks tambahan di dalam sel angka.",
+      "Rumus omzet (qty x harga jual) dan laba kotor (omzet - total modal) dihitung otomatis, bukan diketik manual.",
+      "Tersedia minimal 2 rekomendasi singkat yang didukung angka dari tabel."
+    ]
+  },
+  {
+    "id": "data-kedai-kopi",
+    "fieldId": "data",
+    "businessName": "Kopi Sudut Sore",
+    "category": "Kedai Kopi & Minuman",
+    "cityContext": "Jakarta Selatan · Sekitar kampus & kantor",
+    "summary": "Kedai kopi kecil yang sering kehabisan susu di jam ramai sore namun membuang bahan di hari tertentu karena belum pernah memantau pola jam pesan.",
+    "targetUser": "Pemilik kedai yang ingin mengatur jadwal belanja bahan dan giliran barista dengan dasar data sederhana.",
+    "coreProblem": "Tidak ada rekap menu favorit per shift (pagi vs sore) sehingga stok bahan dan tenaga kerja masih mengandalkan tebakan.",
+    "scopeLimit": [
+      "Tabel penjualan simulasi terstruktur (tanggal, shift, menu, kategori, jumlah cup, harga).",
+      "Rekap jumlah terjual dan pendapatan berdasarkan shift dan kategori menu.",
+      "2 grafik perbandingan (menu terlaris & shift pagi vs sore) plus 3 saran stok."
+    ],
+    "sampleData": {
+      "headline": "Contoh baris transaksi shift pagi & sore (tambahkan hingga 20–30 baris simulasi)",
+      "subheadline": "Gunakan daftar ini sebagai titik awal, lalu kembangkan variasi hari kerja vs akhir pekan.",
+      "items": [
+        "Senin | Pagi | Es Kopi Susu | Kopi | 18 | 18000",
+        "Senin | Sore | Matcha Latte | Non-Kopi | 14 | 22000",
+        "Selasa | Pagi | Americano | Kopi | 15 | 15000",
+        "Selasa | Sore | Es Kopi Susu | Kopi | 27 | 18000",
+        "Rabu | Pagi | Cokelat Dingin | Non-Kopi | 9 | 20000",
+        "Rabu | Sore | Es Kopi Susu | Kopi | 31 | 18000",
+        "Sabtu | Sore | Es Kopi Susu | Kopi | 42 | 18000",
+        "Sabtu | Sore | Matcha Latte | Non-Kopi | 23 | 22000"
+      ],
+      "ctaLabel": "Olahlah di Tab Ringkasan"
+    },
+    "selfCheck": [
+      "Sumbu grafik diberi label jelas dan angka mata uang memakai format rupiah yang konsisten.",
+      "Tercantum catatan jujur bahwa sebagian/seluruh baris adalah data simulasi latihan.",
+      "Rekomendasi stok terhubung langsung ke jam atau menu tertinggi pada hasil rekap."
+    ]
+  },
+  {
+    "id": "data-bimbel-lokal",
+    "fieldId": "data",
+    "businessName": "Bimbel Cerdas Bertahap",
+    "category": "Lembaga Kursus & Les Privat",
+    "cityContext": "Semarang · Pelajar SMP–SMA",
+    "summary": "Lembaga les kecil dengan 3 kelas aktif yang membutuhkan satu papan pantau sederhana untuk kehadiran siswa dan status pembayaran bulanan.",
+    "targetUser": "Koordinator bimbel yang ingin cepat mengecek kelas paling padat dan siswa yang perlu diingatkan soal pembayaran.",
+    "coreProblem": "Data absen dan bukti bayar tersebar di beberapa chat grup sehingga pengingat pembayaran sering terlewat atau salah kirim.",
+    "scopeLimit": [
+      "Tabel status simulasi siswa (kode siswa, kelas, jumlah hadir, total pertemuan, status bayar).",
+      "Ringkasan persentase kehadiran dan jumlah lunas/belum lunas per kelas.",
+      "Tampilan tanda warna bersyarat sederhana (lunas, jatuh tempo, perlu tindak lanjut)."
+    ],
+    "sampleData": {
+      "headline": "Contoh catatan kehadiran & pembayaran (gunakan kode siswa fiktif)",
+      "subheadline": "Hindari nama asli atau nomor telepon pribadi di file portofolio publik.",
+      "items": [
+        "SW-01 | Matematika SMP | Hadir 7/8 | SPP Rp250.000 | Lunas",
+        "SW-02 | Matematika SMP | Hadir 5/8 | SPP Rp250.000 | Belum Lunas",
+        "SW-03 | Bahasa Inggris SMA | Hadir 8/8 | SPP Rp300.000 | Lunas",
+        "SW-04 | Bahasa Inggris SMA | Hadir 4/8 | SPP Rp300.000 | Terlambat 10 hari",
+        "SW-05 | Persiapan Ujian | Hadir 6/8 | SPP Rp350.000 | Lunas",
+        "SW-06 | Persiapan Ujian | Hadir 7/8 | SPP Rp350.000 | Belum Lunas"
+      ],
+      "ctaLabel": "Susun Papan Pantau"
+    },
+    "selfCheck": [
+      "Tidak ada nama lengkap asli, alamat, atau nomor WhatsApp pribadi di dalam tabel.",
+      "Persentase kehadiran dihitung dengan rumus (=hadir/total), bukan ketik angka mati.",
+      "Ringkasan 1 halaman menjawab: kelas mana paling rajin hadir dan berapa total SPP belum masuk."
+    ]
+  },
+  {
+    "id": "copy-katering-rumahan",
+    "fieldId": "copywriting",
+    "businessName": "Dapur Rapi Katering",
+    "category": "Katering Harian Pekerja & Keluarga",
+    "cityContext": "Tangerang · Kawasan kantor & perumahan",
+    "summary": "Usaha katering makan siang rumahan dengan menu berganti tiap minggu yang ingin meningkatkan pesanan paket mingguan tanpa terdengar berlebihan.",
+    "targetUser": "Karyawan kantor dan pasangan muda yang lelah memikirkan menu makan siang setiap hari dan ingin pilihan praktis serta higienis.",
+    "coreProblem": "Caption promosi sebelumnya hanya berisi frasa umum seperti enak dan murah, tanpa menjelaskan isi paket, harga per porsi, dan cara daftar mingguan.",
+    "scopeLimit": [
+      "3 opsi headline & subheadline penawaran paket mingguan (berbeda sudut pandang).",
+      "1 naskah promosi peluncuran menu mingguan untuk media sosial/katalog.",
+      "3 template balasan cepat WhatsApp (tanya harga, area antar, batal/ganti hari)."
+    ],
+    "sampleData": {
+      "headline": "Data produk untuk diolah menjadi naskah yang meyakinkan",
+      "subheadline": "Gunakan fakta di bawah ini—jangan mengarang testimoni palsu.",
+      "items": [
+        "Paket 5 hari kerja: Rp125.000 (Rp25.000/porsi, lauk utama + sayur + sambal terpisah)",
+        "Pengantaran: 11.00–12.00 WIB, radius maksimal 5 km (ongkir flat Rp5.000)",
+        "Menu contoh: Ayam Bakar Madu, Ikan Tongkol Balado, Semur Daging, Soto Lamongan, Empal Suwir",
+        "Batas konfirmasi: Minggu pukul 19.00 untuk jadwal mulai Senin"
+      ],
+      "ctaLabel": "Tulis 3 Opsi Headline"
+    },
+    "selfCheck": [
+      "Pembaca langsung paham harga, isi paket, dan cara pesan di 5 baris pertama.",
+      "Tidak ada klaim berlebihan (seperti terbaik se-Indonesia atau pasti sehat 100%).",
+      "Balasan WhatsApp terdengar sopan, singkat, dan langsung mengarahkan ke langkah selanjutnya."
+    ]
+  },
+  {
+    "id": "copy-jasa-servis-ac",
+    "fieldId": "copywriting",
+    "businessName": "Sejuk Terjadwal",
+    "category": "Jasa Perawatan & Cuci AC",
+    "cityContext": "Depok · Perumahan & ruko kecil",
+    "summary": "Tim teknisi AC panggilan yang ingin membangun kepercayaan pemilik rumah dengan bahasa jujur, bebas istilah teknis rumit, dan harga jelas.",
+    "targetUser": "Pemilik rumah atau penghuni kontrakan yang jarang mengerti istilah teknis AC dan khawatir kena biaya tambahan tak terduga.",
+    "coreProblem": "Calon pelanggan menunda servis karena tidak tahu kapan AC perlu dicuci dan takut ditagih tambah freon padahal tidak perlu.",
+    "scopeLimit": [
+      "Naskah halaman penawaran 1 layar (masalah, janji layanan jujur, daftar harga).",
+      "1 naskah edukasi carousel 5 slide: tanda AC perlu dicuci rutin.",
+      "3 variasi kalimat tombol/ajakan pesan (halus, langsung, dan khusus akhir pekan)."
+    ],
+    "sampleData": {
+      "headline": "Fakta layanan untuk dirangkai menjadi pesan yang membangun rasa percaya",
+      "subheadline": "Tekankan transparansi pemeriksaan sebelum pengerjaan dimulai.",
+      "items": [
+        "Cuci AC standar 0,5–1 PK: Rp75.000/unit (sudah termasuk cek suhu & tekanan freon)",
+        "Kebijakan jujur: teknisi wajib memberi tahu dan meminta izin sebelum ada tindakan berbayar tambahan",
+        "Garansi dingin & tidak bocor selama 7 hari setelah pengerjaan",
+        "Jadwal tersedia: Senin–Minggu pukul 08.00–17.00"
+      ],
+      "ctaLabel": "Rangkai Naskah Edukasi"
+    },
+    "selfCheck": [
+      "Istilah teknis seperti tekanan freon dijelaskan dengan bahasa awam sehari-hari.",
+      "Alur slide 1 sampai 5 memiliki urutan logis (hook, gejala, dampak, solusi, ajakan).",
+      "Setiap ajakan pesan (CTA) menyebutkan apa yang akan terjadi setelah pelanggan klik atau chat."
+    ]
+  },
+  {
+    "id": "copy-toko-kue",
+    "fieldId": "copywriting",
+    "businessName": "Roti Hangat Pagi",
+    "category": "Bakery Rumahan (Pre-Order)",
+    "cityContext": "Malang · Mahasiswa & kebutuhan rapat kantor",
+    "summary": "Dapur roti rumahan yang buka sistem pre-order dua kali seminggu dan kewalahan menjawab pertanyaan berulang dari calon pembeli.",
+    "targetUser": "Pembeli rumah tangga dan panitia rapat kecil yang ingin pesan roti segar untuk tanggal tertentu tanpa bingung syarat pemesanan.",
+    "coreProblem": "Info minimal pesan, daya tahan roti, dan batas waktu transfer terpencar di banyak unggahan sehingga transaksi jadi lambat.",
+    "scopeLimit": [
+      "1 pengumuman pembukaan pre-order yang rapi dan mudah dipindai.",
+      "1 bagian tanya jawab (FAQ) berisi 5 pertanyaan paling sering muncul.",
+      "2 pesan lanjutan: pengingat 3 jam sebelum tutup PO & pesan terima kasih usai kirim."
+    ],
+    "sampleData": {
+      "headline": "Rincian menu & aturan pre-order siap susun ulang",
+      "subheadline": "Ubah poin datar ini menjadi naskah hangat tapi tetap cepat dibaca.",
+      "items": [
+        "Box Isi 6 (campur cokelat, keju, abon): Rp54.000 · Paket rapat 5 box ke atas: Rp50.000/box",
+        "Daya tahan: 2 hari suhu ruang, 4 hari dalam wadah tertutup di kulkas",
+        "Pengambilan/kirim: Rabu & Sabtu mulai pukul 09.00",
+        "Tutup PO: 1 hari sebelumnya pukul 15.00 atau saat kuota 30 box terpenuhi"
+      ],
+      "ctaLabel": "Susun Pengumuman PO"
+    },
+    "selfCheck": [
+      "Urutan informasi memudahkan pembaca yang hanya membaca cepat lewat layar HP.",
+      "Bagian FAQ benar-benar menjawab kekhawatiran utama pembeli (tahan lama, minimal order, bayar, kirim).",
+      "Gaya bahasa konsisten hangat dari pengumuman hingga pesan terima kasih."
+    ]
+  },
+  {
+    "id": "admin-toko-online",
+    "fieldId": "admin",
+    "businessName": "Arsip & Order Toko Pakaian",
+    "category": "UMKM Fashion / Toko Daring",
+    "cityContext": "Solo · Penjualan via WhatsApp & marketplace",
+    "summary": "Toko pakaian skala kecil yang menangani 15–30 pesanan harian dari chat dan marketplace, namun pencatatan status masih sering tumpang tindih.",
+    "targetUser": "Pemilik usaha dan staf admin baru yang butuh satu sistem pencatatan order yang langsung dipahami di hari pertama kerja.",
+    "coreProblem": "Pesanan sering tercatat dua kali, barang retur/tukar ukuran tidak terlacak, dan bukti resi pengiriman hilang di galeri HP.",
+    "scopeLimit": [
+      "Template tabel pencatatan order harian + kolom status seragam (Menunggu Bayar, Diproses, Dikirim, Selesai, Retur).",
+      "Daftar aturan singkat input data (format tanggal, kode order, dan larangan isi ganda).",
+      "SOP 1 halaman alur terima pesanan dari konfirmasi bayar sampai arsip resi."
+    ],
+    "sampleData": {
+      "headline": "Contoh kasus order untuk diuji ke dalam template pencatatan",
+      "subheadline": "Masukkan semua skenario ini (termasuk batal & retur) ke dalam simulasi.",
+      "items": [
+        "ORD-001 | Kanal WA | 1x Kemeja Linen M | Rp145.000 | Lunas | Dikirim (JNE)",
+        "ORD-002 | Marketplace | 2x Kaos Katun L | Rp160.000 | Lunas | Selesai",
+        "ORD-003 | Kanal WA | 1x Celana Chino 32 | Rp175.000 | Belum Bayar (batal jika lewat 24 jam)",
+        "ORD-004 | Kanal WA | 1x Kemeja Linen L | Rp145.000 | Tukar ukuran ke XL (Retur aktif)"
+      ],
+      "ctaLabel": "Rancang Template Order"
+    },
+    "selfCheck": [
+      "Setiap pesanan punya kode unik supaya tidak tertukar antara pesanan baru dan retur.",
+      "Daftar pilihan status baku sudah jelas sehingga staf baru tidak mengetik versi berbeda-beda.",
+      "SOP 1 halaman memuat pihak penanggung jawab, langkah berurutan, dan cara menangani retur."
+    ]
+  },
+  {
+    "id": "admin-kantor-jasa",
+    "fieldId": "admin",
+    "businessName": "Administrasi Studio Jasa Kecil",
+    "category": "Kantor Kecil / Tim 8–12 Orang",
+    "cityContext": "Jakarta · Operasional hibrida",
+    "summary": "Kantor jasa kecil yang mengelola tagihan vendor, klaim reimburse staf, dan arsip dokumen kontrak tanpa sistem penamaan file yang baku.",
+    "targetUser": "Manajer operasional dan tim finance yang ingin mencari dokumen apa pun dalam kurang dari 30 detik.",
+    "coreProblem": "Nama file seperti final_revisi2.pdf membuat arsip sulit dicari, dan beberapa tagihan vendor hampir terlambat karena tidak ada papan pantau jatuh tempo.",
+    "scopeLimit": [
+      "Template rekap dokumen masuk/keluar dan pengajuan reimburse lengkap dengan status & jatuh tempo.",
+      "Aturan penamaan file baku dan bagan struktur folder Google Drive maksimal 3 tingkat.",
+      "SOP 1 halaman alur pengajuan, pengecekan bukti, dan pencatatan reimburse tim."
+    ],
+    "sampleData": {
+      "headline": "Contoh jenis dokumen & pengajuan harian yang harus ditertibkan",
+      "subheadline": "Gunakan daftar ini untuk menguji struktur folder dan nama file buatanmu.",
+      "items": [
+        "Tagihan sewa internet kantor — jatuh tempo tanggal 20 tiap bulan (status: Menunggu Persetujuan)",
+        "Klaim reimburse transport rapat — Rp85.000 dengan foto struk (status: Perlu Cek Nota)",
+        "Perjanjian kerja vendor desain — masa berlaku 6 bulan (status: Aktif)",
+        "Surat penawaran proyek simulasi — versi draf dan versi terkirim"
+      ],
+      "ctaLabel": "Susun Struktur Arsip"
+    },
+    "selfCheck": [
+      "Aturan penamaan file jelas (misalnya: YYYY-MM-DD_Jenis_Pihak_Status.pdf) dan disertai 2 contoh benar vs salah.",
+      "Struktur folder tidak terlalu dalam (maksimal 3 level) agar rekan baru tidak tersesat.",
+      "Tersedia batas waktu jelas untuk pengumpulan nota reimburse setiap bulan."
+    ]
+  },
+  {
+    "id": "admin-klinik-reservasi",
+    "fieldId": "admin",
+    "businessName": "Front Office & Jadwal Klinik",
+    "category": "Klinik Pratama / Praktik Bersama",
+    "cityContext": "Medan · Layanan harian 2 shift",
+    "summary": "Meja pendaftaran klinik kecil yang melayani pasien walk-in maupun reservasi chat dengan pergantian petugas shift pagi dan sore.",
+    "targetUser": "Petugas resepsionis/admin shift berikutnya dan koordinator klinik yang memeriksa kelancaran jadwal harian.",
+    "coreProblem": "Jadwal pasien sering bentrok di jam sibuk dan catatan pasien yang reschedule tidak sampai ke petugas shift sore.",
+    "scopeLimit": [
+      "Template jadwal harian berisi slot jam, tipe (Reservasi/Walk-in), status hadir, dan catatan singkat.",
+      "Lembar serah terima shift (handover log) berisi 4 bagian ringkas (selesai, menunggu, stok menipis, catatan khusus).",
+      "SOP 1 halaman alur sambut pasien, ubah jadwal, dan eskalasi keluhan di luar wewenang admin."
+    ],
+    "sampleData": {
+      "headline": "Contoh situasi pergantian shift pagi ke sore (pakai kode pasien fiktif)",
+      "subheadline": "Jangan pernah memakai data medis atau identitas pasien nyata di portofolio.",
+      "items": [
+        "P-101 | 09.00 | Reservasi WA | Hadir tepat waktu | Selesai",
+        "P-102 | 10.00 | Reservasi WA | Minta geser ke 15.30 (perlu dikonfirmasi shift sore)",
+        "P-103 | 10.30 | Walk-in | Menunggu di ruang tunggu saat pergantian shift",
+        "Catatan logistik: Kertas struk kasir tersisa 2 rol, perlu diajukan ulang minggu ini"
+      ],
+      "ctaLabel": "Buat Lembar Handover"
+    },
+    "selfCheck": [
+      "Catatan handover shift bisa dibaca tuntas oleh petugas pengganti dalam waktu 2 menit.",
+      "Semua contoh memakai kode pasien fiktif tanpa informasi pribadi atau medis sensitif.",
+      "SOP menyebutkan batas wewenang admin secara tegas (kapan harus meneruskan ke dokter/atasan)."
+    ]
   }
 ]

@@ -14,9 +14,9 @@ import { Check, Clock, Lightbulb, RefreshCw } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
-const briefs = briefsJson as BriefPack[];
+const allBriefs = briefsJson as BriefPack[];
 const fields = fieldsJson as FieldOption[];
-const sprintDays = sprintDaysJson as SprintDay[];
+const allSprintDays = sprintDaysJson as SprintDay[];
 
 const DAY6_CHECKLIST = [
   "Tautan atau berkas bisa dibuka normal tanpa perlu login.",
@@ -38,6 +38,20 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
   });
 
   const activeField = fields.find((f) => f.id === state.fieldId) ?? fields[0];
+
+  const fieldDays = allSprintDays
+    .filter((d) => d.fieldId === state.fieldId)
+    .sort((a, b) => a.day - b.day);
+  const sprintDays =
+    fieldDays.length > 0
+      ? fieldDays
+      : allSprintDays
+          .filter((d) => d.fieldId === "frontend")
+          .sort((a, b) => a.day - b.day);
+
+  const fieldBriefs = allBriefs.filter((b) => b.fieldId === state.fieldId);
+  const briefs = fieldBriefs.length > 0 ? fieldBriefs : allBriefs;
+
   const dayInfo = sprintDays[state.currentDay - 1] ?? sprintDays[0];
   const isDone = state.completedDays.includes(dayInfo.day);
   const activeBrief = briefs[state.briefIndex.business] ?? briefs[0];
@@ -90,6 +104,11 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
         ? `Lanjut Hari ${nextIncompleteDay}.`
         : "Mulai dari Hari 1.";
 
+  const urlPlaceholder =
+    state.fieldId === "frontend"
+      ? "https://github.com/namamu/proyek-simulasi"
+      : "https://drive.google.com/... (pastikan akses lihat saja aktif)";
+
   return (
     <section id="studio" className="border-b border-base-300 py-12">
       <div className="mx-auto w-[min(1080px,100%-32px)]">
@@ -130,7 +149,7 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
 
                   return (
                     <button
-                      key={day.day}
+                      key={`${day.fieldId}-${day.day}`}
                       type="button"
                       role="tab"
                       aria-selected={selected}
@@ -157,7 +176,7 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
               </span>
             </div>
 
-            <div key={dayInfo.day} className="space-y-4 motion-safe:animate-fade-in">
+            <div key={`${dayInfo.fieldId}-${dayInfo.day}`} className="space-y-4 motion-safe:animate-fade-in">
               <div>
                 <div className="mb-1.5 flex flex-wrap items-center gap-2.5">
                   <h3 className="text-[1.16rem] font-bold text-base-content">
@@ -245,12 +264,12 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
 
                   <fieldset className="fieldset">
                     <legend className="fieldset-legend text-[0.93rem] font-semibold text-base-content">
-                      Tautan karya (wajib https://)
+                      Tautan karya (Google Drive, Figma, Sheets, Docs, atau GitHub — wajib https://)
                     </legend>
                     <input
                       type="url"
                       value={displayUrl}
-                      placeholder="https://github.com/namamu/proyek-simulasi"
+                      placeholder={urlPlaceholder}
                       onChange={(event) =>
                         setUrlDraft({ base: state.projectUrl, value: event.target.value })
                       }

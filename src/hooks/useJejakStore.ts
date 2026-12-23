@@ -102,12 +102,17 @@ function makeId(): string {
 
 export const jejakActions = {
   setFieldId(fieldId: FieldId): void {
-    commitState((prev) => ({ ...prev, fieldId }));
+    commitState((prev) =>
+      prev.fieldId === fieldId
+        ? prev
+        : { ...prev, fieldId, briefIndex: { business: 0, problem: 0 } },
+    );
   },
 
   rerollBrief(): void {
     commitState((prev) => {
-      const count = briefs.length;
+      const pool = briefs.filter((item) => item.fieldId === prev.fieldId);
+      const count = pool.length > 0 ? pool.length : briefs.length;
       if (count <= 1) return prev;
 
       let nextB = Math.floor(Math.random() * count);

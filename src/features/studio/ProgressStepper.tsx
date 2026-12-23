@@ -5,10 +5,20 @@ import { useJejakStore } from "@/hooks/useJejakStore";
 import type { SprintDay } from "@/types/jejak";
 import { CircleCheck } from "lucide-react";
 
-const sprintDays = sprintDaysJson as SprintDay[];
+const allSprintDays = sprintDaysJson as SprintDay[];
 
 export function ProgressStepper() {
   const { state, actions } = useJejakStore();
+
+  const fieldDays = allSprintDays
+    .filter((day) => day.fieldId === state.fieldId)
+    .sort((a, b) => a.day - b.day);
+  const sprintDays =
+    fieldDays.length > 0
+      ? fieldDays
+      : allSprintDays
+          .filter((day) => day.fieldId === "frontend")
+          .sort((a, b) => a.day - b.day);
 
   let nextIncompleteDay = 7;
   for (let d = 1; d <= 7; d++) {
@@ -50,7 +60,7 @@ export function ProgressStepper() {
 
             return (
               <li
-                key={day.day}
+                key={`${day.fieldId}-${day.day}`}
                 className={`step !min-h-10 ${
                   isDone
                     ? "step-primary"
@@ -98,7 +108,7 @@ export function ProgressStepper() {
         <div className="divider my-1 before:bg-white/12 after:bg-white/12" />
 
         <p className="text-[0.86rem] leading-relaxed text-[#b7c7be]">
-          <strong className="text-white">Hasil yang kamu bawa pulang:</strong> 1 proyek simulasi terbit + draf studi kasus berlabel Proyek Simulasi siap dilampirkan ke GitHub atau LinkedIn.
+          <strong className="text-white">Hasil yang kamu bawa pulang:</strong> 1 bukti karya simulasi + draf studi kasus siap dilampirkan ke portofolio, dokumen lamaran, atau LinkedIn.
         </p>
       </div>
     </aside>
