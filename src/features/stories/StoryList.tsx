@@ -61,7 +61,7 @@ export function StoryList() {
               />
             </div>
             <figcaption className="border-t border-base-300/70 px-3.5 py-2 text-xs text-ink-muted">
-              Ilustrasi suasana diskusi — bukan potret narasumber kisah di bawah.
+              Ilustrasi
             </figcaption>
           </figure>
         </div>

@@ -87,10 +87,10 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
 
   const resumeText =
     state.completedDays.length === 7
-      ? "Semua 7 langkah selesai. Kamu bisa mengunduh cadangan atau mengacak brief baru."
+      ? "7 langkah selesai."
       : state.completedDays.length > 0
-        ? `Lanjut dari Hari ${nextIncompleteDay} tanpa reset — absen beberapa hari tidak menghapus progres.`
-        : "Mulai dari Hari 1 (15 menit). Absen beberapa hari tidak mereset progres.";
+        ? `Lanjut Hari ${nextIncompleteDay}.`
+        : "Mulai dari Hari 1.";
 
   return (
     <section id="studio" className="border-b border-base-300 py-12">

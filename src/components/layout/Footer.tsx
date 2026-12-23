@@ -39,7 +39,7 @@ export function Footer() {
         </div>
 
         <p className="mt-4 border-t border-[#ead3a6]/80 pt-3.5 text-[0.84rem] text-ink-muted">
-          Catatanmu disimpan di perangkatmu. Situs ini bukan layanan psikologi maupun penjamin kerja. Server hosting tetap menerima data teknis standar seperti alamat IP saat memuat halaman.
+          Bukan layanan psikologi atau penjamin kerja.
         </p>
       </div>
     </footer>

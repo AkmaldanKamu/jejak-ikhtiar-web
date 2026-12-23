@@ -17,14 +17,11 @@ export default function KaryawanPage() {
     <div className="mx-auto w-[min(1080px,100%-32px)] py-12">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="mb-2 text-xs font-bold tracking-[0.08em] uppercase text-primary">
-            Jalur B (Lite)
-          </p>
           <h1 className="mb-2 font-display text-[clamp(1.85rem,3.6vw,2.6rem)] leading-tight font-semibold tracking-tight text-base-content">
             Jalur karyawan
           </h1>
           <p className="max-w-[58ch] text-[0.98rem] text-ink-muted">
-            Untuk kamu yang sudah bekerja dan mulai lelah. Susun draf batas jam kerja, catat satu dampak kerja nyata, jaga jeda fokus, dan cek tanda penipuan loker.
+            Draf batas jam kerja, catatan dampak, dan jeda fokus.
           </p>
         </div>
         <Link
@@ -57,9 +54,6 @@ export default function KaryawanPage() {
                 className="object-cover brightness-[0.98] contrast-[1.02]"
               />
             </div>
-            <figcaption className="border-t border-base-300/70 px-4 py-2 text-xs text-ink-muted">
-              Menutup laptop tepat waktu juga bagian dari menjaga ritme kerja.
-            </figcaption>
           </figure>
 
           <FocusTimer />

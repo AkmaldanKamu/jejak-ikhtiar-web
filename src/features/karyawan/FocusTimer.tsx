@@ -28,11 +28,8 @@ export function FocusTimer() {
       <div className="card-body p-6">
         <h2 className="flex items-center gap-2 font-display text-[1.2rem] font-semibold text-base-content">
           <AlarmClock className="h-5 w-5 text-primary" strokeWidth={1.9} />
-          Jeda fokus &amp; rehat (25 menit)
+          Jeda fokus 25 menit
         </h2>
-        <p className="text-[0.88rem] text-ink-muted">
-          Dihitung dari jam sistem agar tetap akurat walau tab pindah ke latar belakang. Gunakan jeda untuk peregangan atau persiapan sholat.
-        </p>
 
         <div
           role="timer"
