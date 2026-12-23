@@ -1,5 +1,6 @@
 "use client";
 
+import { PaletteSwitcher } from "@/components/ui/PaletteSwitcher";
 import { Compass, HeartHandshake, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -56,6 +57,10 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2.5">
+          <div className="hidden md:flex">
+            <PaletteSwitcher />
+          </div>
+
           <Link
             href="/bantuan"
             onClick={() => setMenuOpen(false)}
@@ -107,6 +112,13 @@ export function Header() {
                 </Link>
               );
             })}
+
+            <div className="flex items-center justify-between gap-3 pt-3.5 pb-1">
+              <span className="text-xs font-semibold tracking-wide uppercase text-ink-muted">
+                Warna tema
+              </span>
+              <PaletteSwitcher showLabels />
+            </div>
           </div>
         </nav>
       )}

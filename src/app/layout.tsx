@@ -40,7 +40,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="id"
       data-theme="jejak"
       className={`${fraunces.variable} ${plusJakartaSans.variable} ${amiri.variable} scroll-smooth`}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var p=localStorage.getItem('jejak_ikhtiar_palette_v1');if(p==='biru'||p==='hijau'||p==='merah'){document.documentElement.dataset.palette=p;}}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="flex min-h-screen flex-col bg-base-200 font-sans text-base-content antialiased">
         <Header />
         <SoftBanner />

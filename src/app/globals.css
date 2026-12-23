@@ -97,6 +97,91 @@
   }
 }
 
+:root,
+:root[data-palette="hijau"] {
+  --color-base-100: #faf8f3;
+  --color-base-200: #f2eee5;
+  --color-base-300: #e2dccf;
+  --color-base-content: #18221d;
+  --color-primary: #1f6a4d;
+  --color-primary-content: #f6fbf8;
+  --color-secondary: #d8ebe0;
+  --color-secondary-content: #143829;
+  --color-accent: #d49a2a;
+  --color-accent-content: #1b160c;
+  --color-neutral: #15241e;
+  --color-neutral-content: #eef4f0;
+  --color-forest: #15241e;
+  --color-ink: #18221d;
+  --color-ink-muted: #4c5b53;
+
+  --hero-deep: #101e18;
+  --hero-mid: #15241e;
+  --hero-bar: #0d1914;
+  --hero-accent: #f3c96b;
+  --hero-accent-hover: #ffd67d;
+  --hero-accent-ink: #15241e;
+  --hero-text: #edf3ef;
+  --hero-muted: #d8ebe0;
+  --hero-subtle: #b7c7be;
+}
+
+:root[data-palette="biru"] {
+  --color-base-100: #f6f9fc;
+  --color-base-200: #ebf1f7;
+  --color-base-300: #d4dfea;
+  --color-base-content: #13202e;
+  --color-primary: #1d568c;
+  --color-primary-content: #f5f9fd;
+  --color-secondary: #dbe8f5;
+  --color-secondary-content: #123456;
+  --color-accent: #2f80c7;
+  --color-accent-content: #f5faff;
+  --color-neutral: #122133;
+  --color-neutral-content: #edf4fb;
+  --color-forest: #122133;
+  --color-ink: #13202e;
+  --color-ink-muted: #48596b;
+
+  --hero-deep: #0c1929;
+  --hero-mid: #122740;
+  --hero-bar: #091320;
+  --hero-accent: #8fd3ff;
+  --hero-accent-hover: #b2e1ff;
+  --hero-accent-ink: #0c1929;
+  --hero-text: #edf5fc;
+  --hero-muted: #d4e6f7;
+  --hero-subtle: #aec6dc;
+}
+
+:root[data-palette="merah"] {
+  --color-base-100: #fbf8f6;
+  --color-base-200: #f4ece9;
+  --color-base-300: #e5d6d1;
+  --color-base-content: #261819;
+  --color-primary: #9e2f38;
+  --color-primary-content: #fdf7f7;
+  --color-secondary: #f4dfdd;
+  --color-secondary-content: #4a191d;
+  --color-accent: #c96b4b;
+  --color-accent-content: #fff9f6;
+  --color-neutral: #2b1618;
+  --color-neutral-content: #f9efed;
+  --color-forest: #2b1618;
+  --color-ink: #261819;
+  --color-ink-muted: #5c4648;
+
+  --hero-deep: #221013;
+  --hero-mid: #34171c;
+  --hero-bar: #1a0c0e;
+  --hero-accent: #f6bfa6;
+  --hero-accent-hover: #fad2c0;
+  --hero-accent-ink: #221013;
+  --hero-text: #faf0ed;
+  --hero-muted: #f0dad4;
+  --hero-subtle: #d5b4ad;
+}
+
 @theme inline {
   --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
   --font-display: var(--font-fraunces), Georgia, serif;
