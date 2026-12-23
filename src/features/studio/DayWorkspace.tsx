@@ -9,7 +9,7 @@ import { CaseStudyDraft } from "@/features/studio/CaseStudyDraft";
 import { DataControls } from "@/features/studio/DataControls";
 import { useJejakStore } from "@/hooks/useJejakStore";
 import { isSafeHttpsUrl } from "@/lib/validators";
-import type { BriefPack, FieldOption, SprintDay } from "@/types/jejak";
+import type { BriefPack, FieldId, FieldOption, SprintDay } from "@/types/jejak";
 import { Check, Clock, Lightbulb, RefreshCw } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
@@ -30,12 +30,17 @@ export interface DayWorkspaceProps {
 
 export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
   const { state, actions } = useJejakStore();
-  const [stuckOpen, setStuckOpen] = useState(false);
-  const [urlDraft, setUrlDraft] = useState<{ base: string; value: string } | null>(null);
-  const [urlMsg, setUrlMsg] = useState<{ text: string; isError: boolean }>({
-    text: "",
-    isError: false,
-  });
+  const [stuckKey, setStuckKey] = useState<string | null>(null);
+  const [urlDraft, setUrlDraft] = useState<{
+    fieldId: FieldId;
+    base: string;
+    value: string;
+  } | null>(null);
+  const [urlMsg, setUrlMsg] = useState<{
+    fieldId: FieldId;
+    text: string;
+    isError: boolean;
+  } | null>(null);
 
   const activeField = fields.find((f) => f.id === state.fieldId) ?? fields[0];
 
@@ -56,8 +61,17 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
   const isDone = state.completedDays.includes(dayInfo.day);
   const activeBrief = briefs[state.briefIndex.business] ?? briefs[0];
 
+  const activeDayKey = `${state.fieldId}-${dayInfo.day}`;
+  const stuckOpen = stuckKey === activeDayKey;
+
   const displayUrl =
-    urlDraft && urlDraft.base === state.projectUrl ? urlDraft.value : state.projectUrl;
+    urlDraft &&
+    urlDraft.fieldId === state.fieldId &&
+    urlDraft.base === state.projectUrl
+      ? urlDraft.value
+      : state.projectUrl;
+
+  const activeUrlMsg = urlMsg && urlMsg.fieldId === state.fieldId ? urlMsg : null;
 
   let nextIncompleteDay = 7;
   for (let d = 1; d <= 7; d++) {
@@ -68,7 +82,7 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
   }
 
   function updateStuck(next: boolean) {
-    setStuckOpen(next);
+    setStuckKey(next ? activeDayKey : null);
     onStuckChange?.(next);
   }
 
@@ -76,6 +90,7 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
     const candidate = displayUrl.trim();
     if (!isSafeHttpsUrl(candidate)) {
       setUrlMsg({
+        fieldId: state.fieldId,
         text: "Masukkan tautan valid yang diawali https:// (skema lain ditolak).",
         isError: true,
       });
@@ -83,7 +98,11 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
     }
     actions.setProjectUrl(candidate);
     setUrlDraft(null);
-    setUrlMsg({ text: "Tautan tersimpan di perangkatmu.", isError: false });
+    setUrlMsg({
+      fieldId: state.fieldId,
+      text: "Tautan tersimpan di perangkatmu.",
+      isError: false,
+    });
   }
 
   async function handleCopyPeerPrompt() {
@@ -91,18 +110,26 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
     const message = `Halo, boleh minta 2 menit untuk lihat proyek simulasi pertamaku (${activeBrief.businessName}) di ${linkText}? Cukup kasih 1 hal yang sudah jelas dan 1 hal yang perlu diperbaiki. Makasih ya.`;
     try {
       await navigator.clipboard.writeText(message);
-      setUrlMsg({ text: "Template pesan disalin.", isError: false });
+      setUrlMsg({
+        fieldId: state.fieldId,
+        text: "Template pesan disalin.",
+        isError: false,
+      });
     } catch {
-      setUrlMsg({ text: "Gagal menyalin otomatis.", isError: true });
+      setUrlMsg({
+        fieldId: state.fieldId,
+        text: "Gagal menyalin otomatis.",
+        isError: true,
+      });
     }
   }
 
   const resumeText =
     state.completedDays.length === 7
-      ? "7 langkah selesai."
+      ? `7 langkah selesai (${activeField.label}).`
       : state.completedDays.length > 0
-        ? `Lanjut Hari ${nextIncompleteDay}.`
-        : "Mulai dari Hari 1.";
+        ? `Lanjut Hari ${nextIncompleteDay} (${activeField.label}).`
+        : `Mulai dari Hari 1 (${activeField.label}).`;
 
   const urlPlaceholder =
     state.fieldId === "frontend"
@@ -176,7 +203,7 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
               </span>
             </div>
 
-            <div key={`${dayInfo.fieldId}-${dayInfo.day}`} className="space-y-4 motion-safe:animate-fade-in">
+            <div key={activeDayKey} className="space-y-4 motion-safe:animate-fade-in">
               <div>
                 <div className="mb-1.5 flex flex-wrap items-center gap-2.5">
                   <h3 className="text-[1.16rem] font-bold text-base-content">
@@ -271,7 +298,11 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
                       value={displayUrl}
                       placeholder={urlPlaceholder}
                       onChange={(event) =>
-                        setUrlDraft({ base: state.projectUrl, value: event.target.value })
+                        setUrlDraft({
+                          fieldId: state.fieldId,
+                          base: state.projectUrl,
+                          value: event.target.value,
+                        })
                       }
                       className="input w-full border-[#cfc9bc] bg-base-100 text-[0.95rem] focus:border-primary focus:outline-primary/20"
                     />
@@ -286,12 +317,12 @@ export function DayWorkspace({ onStuckChange }: DayWorkspaceProps) {
                     </Button>
                   </div>
 
-                  {urlMsg.text && (
+                  {activeUrlMsg && (
                     <p
                       role="status"
-                      className={`text-sm ${urlMsg.isError ? "text-error" : "text-primary"}`}
+                      className={`text-sm ${activeUrlMsg.isError ? "text-error" : "text-primary"}`}
                     >
-                      {urlMsg.text}
+                      {activeUrlMsg.text}
                     </p>
                   )}
                 </div>

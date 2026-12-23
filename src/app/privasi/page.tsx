@@ -15,7 +15,7 @@ export default function PrivasiPage() {
       </header>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-bold">1. Apa yang disimpan di browser</h2>
+        <h2 className="text-lg font-bold">1. Seluruh pilihan bidang, progres Hari 1–7 yang tersimpan terpisah per bidang, brief acak, tautan karya, refleksi Hari 7, dan catatan dampak kerja disimpan di penyimpanan lokal browser (<code>localStorage</code>) pada perangkatmu sendiri. Jejak Ikhtiar v0.1 tidak memakai akun dan tidak memiliki database server untuk menyimpan isi catatanmu.</h2>
         <p className="text-ink-muted">
           Seluruh pilihan bidang, progres Hari 1–7, brief acak, tautan karya, refleksi Hari 7, dan catatan dampak kerja disimpan di penyimpanan lokal browser (<code>localStorage</code>) pada perangkatmu sendiri. Jejak Ikhtiar v0.1 tidak memakai akun dan tidak memiliki database server untuk menyimpan isi catatanmu.
         </p>

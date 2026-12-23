@@ -1,6 +1,6 @@
 import { MAX_BACKUP_BYTES, SCHEMA_VERSION } from "@/lib/constants";
 import { validateAndNormalizeState } from "@/lib/storage";
-import type { JejakState } from "@/types/jejak";
+import type { FieldId, FieldProgress, JejakState } from "@/types/jejak";
 
 interface BackupPayload {
   app: "jejak-ikhtiar";
@@ -14,13 +14,25 @@ export function buildBackupJson(
   state: JejakState,
   includeFreeText = false,
 ): string {
-  const safeState: JejakState = includeFreeText
-    ? state
-    : {
-        ...state,
+  let safeState: JejakState = state;
+
+  if (!includeFreeText) {
+    const sanitizedProgress: Partial<Record<FieldId, FieldProgress>> = {};
+    for (const [id, entry] of Object.entries(state.fieldProgress)) {
+      if (!entry) continue;
+      sanitizedProgress[id as FieldId] = {
+        ...entry,
         reflection: "",
-        impacts: [],
       };
+    }
+
+    safeState = {
+      ...state,
+      reflection: "",
+      impacts: [],
+      fieldProgress: sanitizedProgress,
+    };
+  }
 
   const payload: BackupPayload = {
     app: "jejak-ikhtiar",

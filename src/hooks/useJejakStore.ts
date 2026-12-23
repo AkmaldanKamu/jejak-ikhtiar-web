@@ -1,9 +1,27 @@
 "use client";
 
 import briefsJson from "@/data/briefs.json";
-import { MAX_IMPACT_CHARS, MAX_IMPACT_ITEMS, MAX_REFLECTION_CHARS, STORAGE_KEY } from "@/lib/constants";
-import { clearLocalState, createDefaultState, loadState, saveState } from "@/lib/storage";
-import type { AgeBucket, BriefPack, FieldId, IssueBucket, JejakState } from "@/types/jejak";
+import {
+  MAX_IMPACT_CHARS,
+  MAX_IMPACT_ITEMS,
+  MAX_REFLECTION_CHARS,
+  STORAGE_KEY,
+} from "@/lib/constants";
+import {
+  clearLocalState,
+  createDefaultFieldProgress,
+  createDefaultState,
+  loadState,
+  saveState,
+} from "@/lib/storage";
+import type {
+  AgeBucket,
+  BriefPack,
+  FieldId,
+  FieldProgress,
+  IssueBucket,
+  JejakState,
+} from "@/types/jejak";
 import { useSyncExternalStore } from "react";
 
 const briefs = briefsJson as BriefPack[];
@@ -93,6 +111,41 @@ function commitState(updater: (prev: JejakState) => JejakState): void {
   emit();
 }
 
+function getActiveFieldProgress(state: JejakState): FieldProgress {
+  return {
+    briefIndex: state.briefIndex,
+    currentDay: state.currentDay,
+    completedDays: state.completedDays,
+    day6Checks: state.day6Checks,
+    projectUrl: state.projectUrl,
+    reflection: state.reflection,
+  };
+}
+
+function withActiveFieldProgress(
+  state: JejakState,
+  nextProgress: FieldProgress,
+): JejakState {
+  return {
+    ...state,
+    ...nextProgress,
+    fieldProgress: {
+      ...state.fieldProgress,
+      [state.fieldId]: nextProgress,
+    },
+  };
+}
+
+function updateActiveField(
+  updater: (progress: FieldProgress, state: JejakState) => FieldProgress,
+): void {
+  commitState((prev) => {
+    const currentProgress = getActiveFieldProgress(prev);
+    const nextProgress = updater(currentProgress, prev);
+    return withActiveFieldProgress(prev, nextProgress);
+  });
+}
+
 function makeId(): string {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
     return crypto.randomUUID();
@@ -102,26 +155,38 @@ function makeId(): string {
 
 export const jejakActions = {
   setFieldId(fieldId: FieldId): void {
-    commitState((prev) =>
-      prev.fieldId === fieldId
-        ? prev
-        : { ...prev, fieldId, briefIndex: { business: 0, problem: 0 } },
-    );
+    commitState((prev) => {
+      if (prev.fieldId === fieldId) return prev;
+      const currentSnapshot = getActiveFieldProgress(prev);
+      const nextProgress =
+        prev.fieldProgress[fieldId] ?? createDefaultFieldProgress();
+
+      return {
+        ...prev,
+        fieldId,
+        ...nextProgress,
+        fieldProgress: {
+          ...prev.fieldProgress,
+          [prev.fieldId]: currentSnapshot,
+          [fieldId]: nextProgress,
+        },
+      };
+    });
   },
 
   rerollBrief(): void {
-    commitState((prev) => {
+    updateActiveField((progress, prev) => {
       const pool = briefs.filter((item) => item.fieldId === prev.fieldId);
       const count = pool.length > 0 ? pool.length : briefs.length;
-      if (count <= 1) return prev;
+      if (count <= 1) return progress;
 
       let nextB = Math.floor(Math.random() * count);
-      if (nextB === prev.briefIndex.business) {
+      if (nextB === progress.briefIndex.business) {
         nextB = (nextB + 1) % count;
       }
 
       return {
-        ...prev,
+        ...progress,
         briefIndex: { business: nextB, problem: 0 },
       };
     });
@@ -129,37 +194,40 @@ export const jejakActions = {
 
   setCurrentDay(day: number): void {
     const safeDay = Math.min(7, Math.max(1, Math.trunc(day)));
-    commitState((prev) => ({ ...prev, currentDay: safeDay }));
+    updateActiveField((progress) => ({ ...progress, currentDay: safeDay }));
   },
 
   toggleDayCompleted(day: number): void {
     const safeDay = Math.min(7, Math.max(1, Math.trunc(day)));
-    commitState((prev) => {
-      const isDone = prev.completedDays.includes(safeDay);
+    updateActiveField((progress) => {
+      const isDone = progress.completedDays.includes(safeDay);
       const completedDays = isDone
-        ? prev.completedDays.filter((d) => d !== safeDay)
-        : [...prev.completedDays, safeDay].sort((a, b) => a - b);
+        ? progress.completedDays.filter((d) => d !== safeDay)
+        : [...progress.completedDays, safeDay].sort((a, b) => a - b);
 
-      const currentDay = !isDone && safeDay < 7 ? safeDay + 1 : prev.currentDay;
-      return { ...prev, completedDays, currentDay };
+      const currentDay = !isDone && safeDay < 7 ? safeDay + 1 : progress.currentDay;
+      return { ...progress, completedDays, currentDay };
     });
   },
 
   setDay6Check(index: 0 | 1 | 2, checked: boolean): void {
-    commitState((prev) => {
-      const next: [boolean, boolean, boolean] = [...prev.day6Checks];
+    updateActiveField((progress) => {
+      const next: [boolean, boolean, boolean] = [...progress.day6Checks];
       next[index] = checked;
-      return { ...prev, day6Checks: next };
+      return { ...progress, day6Checks: next };
     });
   },
 
   setProjectUrl(projectUrl: string): void {
-    commitState((prev) => ({ ...prev, projectUrl: projectUrl.trim() }));
+    updateActiveField((progress) => ({
+      ...progress,
+      projectUrl: projectUrl.trim(),
+    }));
   },
 
   setReflection(text: string): void {
-    commitState((prev) => ({
-      ...prev,
+    updateActiveField((progress) => ({
+      ...progress,
       reflection: text.slice(0, MAX_REFLECTION_CHARS),
     }));
   },

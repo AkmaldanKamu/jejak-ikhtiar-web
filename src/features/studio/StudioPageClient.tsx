@@ -70,7 +70,7 @@ export function StudioPageClient() {
               Satu bukti karya simulasi
             </h1>
             <p className="max-w-[50ch] text-[0.98rem] leading-relaxed text-ink-muted">
-              Untuk pencari kerja, lulusan baru, maupun peralih karier dari berbagai bidang—bukan hanya pemrograman. Progres tersimpan di perangkatmu dan tidak di-reset kalau sempat bolong.
+              Untuk pencari kerja, lulusan baru, maupun peralih karier dari berbagai bidang—bukan hanya pemrograman. Progres tiap bidang tersimpan terpisah di perangkatmu dan tidak di-reset kalau sempat bolong.
             </p>
           </div>
 
@@ -88,17 +88,30 @@ export function StudioPageClient() {
             >
               {fields.map((field) => {
                 const Icon = FIELD_ICONS[field.id];
+                const fieldDoneCount =
+                  field.id === state.fieldId
+                    ? state.completedDays.length
+                    : (state.fieldProgress[field.id]?.completedDays.length ?? 0);
+
                 return (
                   <Chip
                     key={field.id}
                     active={state.fieldId === field.id}
                     disabled={!field.enabled}
                     onClick={() => {
-                      if (field.enabled) actions.setFieldId(field.id);
+                      if (field.enabled) {
+                        actions.setFieldId(field.id);
+                        setIsStuck(false);
+                      }
                     }}
                   >
                     <Icon className="h-4 w-4 shrink-0" strokeWidth={1.9} />
                     {field.label}
+                    {fieldDoneCount > 0 && (
+                      <span className="ml-0.5 text-[0.72rem] opacity-80">
+                        ({fieldDoneCount}/7)
+                      </span>
+                    )}
                   </Chip>
                 );
               })}

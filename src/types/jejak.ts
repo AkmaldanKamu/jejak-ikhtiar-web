@@ -95,9 +95,19 @@ export interface BoundaryTemplate {
   tones: Record<BoundaryTone, string>;
 }
 
+export interface FieldProgress {
+  briefIndex: BriefIndex;
+  currentDay: number;
+  completedDays: number[];
+  day6Checks: [boolean, boolean, boolean];
+  projectUrl: string;
+  reflection: string;
+}
+
 export interface JejakState {
   schemaVersion: number;
   fieldId: FieldId;
+  fieldProgress: Partial<Record<FieldId, FieldProgress>>;
   briefIndex: BriefIndex;
   currentDay: number;
   completedDays: number[];

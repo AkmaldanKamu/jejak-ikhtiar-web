@@ -11,7 +11,7 @@ import {
   generateReadmeMarkdown,
   getFieldTemplateMeta,
 } from "@/lib/templates";
-import type { BriefPack } from "@/types/jejak";
+import type { BriefPack, FieldId } from "@/types/jejak";
 import { Copy } from "lucide-react";
 import { useState } from "react";
 
@@ -25,12 +25,13 @@ export interface CaseStudyDraftProps {
 export function CaseStudyDraft({ fieldLabel, brief }: CaseStudyDraftProps) {
   const { state, actions } = useJejakStore();
   const [tab, setTab] = useState<DraftTab>("doc");
-  const [repoUrl, setRepoUrl] = useState("");
+  const [repoUrls, setRepoUrls] = useState<Partial<Record<FieldId, string>>>({});
   const [userName, setUserName] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
   const [mailStatus, setMailStatus] = useState("");
 
   const meta = getFieldTemplateMeta(brief.fieldId);
+  const repoUrl = repoUrls[brief.fieldId] ?? "";
 
   const draftTabs: { id: DraftTab; label: string; copyLabel: string }[] = [
     { id: "doc", label: meta.docTitle, copyLabel: `Salin ${meta.docTitle}` },
@@ -119,7 +120,10 @@ export function CaseStudyDraft({ fieldLabel, brief }: CaseStudyDraftProps) {
           <input
             type="url"
             value={repoUrl}
-            onChange={(event) => setRepoUrl(event.target.value)}
+            onChange={(event) => {
+              const value = event.target.value;
+              setRepoUrls((prev) => ({ ...prev, [brief.fieldId]: value }));
+            }}
             placeholder={meta.link2Placeholder}
             className="input input-sm w-full border-[#cfc9bc] bg-base-100 text-[0.92rem] focus:border-primary focus:outline-primary/20"
           />

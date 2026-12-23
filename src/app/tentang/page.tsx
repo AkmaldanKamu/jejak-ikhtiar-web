@@ -17,10 +17,13 @@ export default function TentangPage() {
 
       <section className="space-y-3 text-ink-muted">
         <p>
-          Jejak Ikhtiar dibuat untuk membantu pencari kerja, mahasiswa akhir, dan pekerja yang sedang merasa buntu agar bisa kembali bergerak lewat satu langkah kecil 15 menit—tanpa ceramah kosong dan tanpa kewajiban membuat akun.
+          Jejak Ikhtiar dibuat untuk membantu pencari kerja, lulusan baru, peralih karier, dan pekerja yang sedang merasa buntu agar bisa kembali bergerak lewat satu langkah kecil 15 menit—tanpa ceramah kosong dan tanpa kewajiban membuat akun.
         </p>
         <p>
-          Pada versi 0.1, jalur proyek 7 hari berfokus pada bidang <strong>Frontend</strong> terlebih dahulu supaya materi dan alurnya benar-benar teruji sebelum membuka bidang lain.
+          Studio 7 Hari kini mencakup lima bidang yang tidak hanya berfokus pada pemrograman:{" "}
+          <strong>Frontend &amp; Web</strong>, <strong>UI/UX &amp; Desain</strong>,{" "}
+          <strong>Data &amp; Spreadsheet</strong>, <strong>Copywriting &amp; Konten</strong>, serta{" "}
+          <strong>Admin &amp; Operasional</strong>. Progres tiap bidang tersimpan terpisah di perangkatmu.
         </p>
         <p>
           Kisah yang tampil saat ini masih berupa contoh tampilan berlabel <code>[Contoh]</code>. Sebelum rilis publik, bagian tersebut akan diganti dengan kisah nyata yang berizin atau arsip publik bersumber jelas.
